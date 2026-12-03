@@ -87,6 +87,7 @@ export const GOOGLE_CATEGORY: Record<CategorySlug, number> = {
   piala: 6049, // Home & Garden > Kitchen & Dining > Tableware > Drinkware > Coffee & Tea Cups
   accessory: 4559, // Home & Garden > Kitchen & Dining > Kitchen Tools & Utensils > Tea Strainers
   figurine: 5609, // Home & Garden > Decor > Figurines
+  herbal: 2073, // Food, Beverages & Tobacco > Beverages > Tea & Infusions (not advertised)
 };
 
 /**
@@ -112,6 +113,7 @@ const PRODUCT_TYPE_ROOT: Record<CategorySlug, string> = {
   piala: 'Чайне приладдя',
   accessory: 'Чайне приладдя',
   figurine: 'Декор',
+  herbal: 'Чай',
 };
 
 /** One `<item>` in the feed — a single purchasable offer. */

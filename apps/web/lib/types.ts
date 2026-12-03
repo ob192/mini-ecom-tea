@@ -9,7 +9,8 @@ export type CategorySlug =
   | 'teapot'
   | 'piala'
   | 'accessory'
-  | 'figurine';
+  | 'figurine'
+  | 'herbal';
 
 export interface Category {
   slug: CategorySlug;

@@ -17,6 +17,7 @@ export const CATEGORY_ORDER: Category[] = [
   { slug: 'piala', label: 'Піали' },
   { slug: 'accessory', label: 'Аксесуари' },
   { slug: 'figurine', label: 'Чайні фігурки' },
+  { slug: 'herbal', label: 'Травʼяні чаї' },
 ];
 
 interface RawProduct {
@@ -171,6 +172,7 @@ export const CAT_TONE: Record<CategorySlug, { a: string; b: string; label: strin
   piala: { a: '#6E6552', b: '#4E4739', label: 'ПІАЛА' },
   accessory: { a: '#6A6A63', b: '#4B4B46', label: 'АКСЕСУАР' },
   figurine: { a: '#75604F', b: '#54453A', label: 'ФІГУРКА' },
+  herbal: { a: '#5F6A7A', b: '#444D5A', label: 'ТРАВʼЯНИЙ' },
 };
 
 export function tone(slug: string) {
