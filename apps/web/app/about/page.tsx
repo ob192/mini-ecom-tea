@@ -9,7 +9,7 @@ import { BRAND_NAME } from '@/lib/contacts';
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
-  title: 'Про нас',
+  title: 'Про нас: чай, який ми пʼємо самі',
   description:
     `${BRAND_NAME} — чай, який ми п’ємо самі: улуни, шени, червоні та білі чаї, а також посуд для щоденного заварювання.`,
   alternates: { canonical: '/about' },

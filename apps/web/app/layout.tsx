@@ -50,12 +50,18 @@ export const metadata: Metadata = {
     default: `${BRAND_NAME} — колекційний листовий чай прямих поставок`,
     template: `%s · ${BRAND_NAME}`,
   },
+  // ~130 Cyrillic characters is what fits a ~1000px Google snippet.
   description:
-    'Інтернет-магазин колекційного листового чаю: пуер, улун, зелений, червоний і білий чай зі старих дерев Юньнані й Тайваню. Доставка по Україні.',
+    'Колекційний листовий чай: пуер, улун, зелений, червоний і білий чай зі старих дерев Юньнані й Тайваню. Доставка по Україні.',
   applicationName: BRAND_NAME,
   keywords: ['чай', 'пуер', 'улун', 'зелений чай', 'білий чай', 'листовий чай', 'купити чай Україна'],
   authors: [{ name: BRAND_NAME }],
-  alternates: { canonical: '/' },
+  /*
+    No `alternates.canonical` here. Metadata is inherited, so a canonical set in
+    the root layout becomes the canonical of every page that forgets its own —
+    each of them would tell Google it is a duplicate of the home page. The home
+    page declares its own in app/page.tsx; every other indexable page does too.
+  */
   openGraph: {
     type: 'website',
     locale: 'uk_UA',

@@ -93,7 +93,8 @@ parameter. `next.config.mjs` now 308s it to `/catalog?cat=<slug>`.
    intended and either apply it deliberately or discard the workspace.
 
 4. **Change the Google Ads final URL** for `Sales_Search` from `/?cat=oolong` to
-   `/catalog?cat=oolong`. The repo now redirects the old URL so no click is lost, but a
+   `/catalog/oolong` (categories became pages on 2026-12-05; `/catalog?cat=oolong` now
+   redirects too). The repo redirects the old URLs so no click is lost, but a
    308 on every paid click is a wasted round trip. Re-import GA4 conversions into Ads
    once the ecommerce tick above is on.
 

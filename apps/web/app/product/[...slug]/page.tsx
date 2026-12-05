@@ -16,8 +16,10 @@ import {
   getProduct,
   getProductsByCategory,
   allProductSlugs,
+  categoryHref,
   categoryLabel,
   defaultWeight,
+  productMetaTitle,
 } from '@/lib/products';
 import { offerId } from '@/lib/merchant-feed';
 import { siteUrl, descriptionParagraphs, flattenDescription, truncateWords } from '@/lib/format';
@@ -52,8 +54,9 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const product = getProduct(slug.join('/'));
   if (!product) return { title: 'Товар не знайдено' };
 
-  const title = `${product.title} — ${product.subtitle}`;
-  const description = truncateWords(flattenDescription(product.description), 160);
+  const title = productMetaTitle(product);
+  // ~1000px of snippet is about 130 Cyrillic characters.
+  const description = truncateWords(flattenDescription(product.description), 130);
   const url = `/product/${product.slug}`;
 
   return {
@@ -66,7 +69,14 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
       description,
       url,
       locale: 'uk_UA',
-      ...(product.image ? { images: [{ url: product.image, alt: product.title }] } : {}),
+      // A product with no photo yet still gets a card: the site-wide one
+      // (app/opengraph-image.tsx), which a page-level openGraph would
+      // otherwise drop.
+      images: [
+        product.image
+          ? { url: product.image, alt: product.title }
+          : { url: '/opengraph-image', alt: BRAND_NAME },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
@@ -98,15 +108,16 @@ export default async function ProductPage({ params }: Params) {
         siteUrl={SITE}
         items={[
           { name: 'Головна', path: '/' },
+          { name: 'Каталог', path: '/catalog' },
           {
             name: categoryLabel(product.category),
-            path: `/catalog?cat=${product.category}`,
+            path: categoryHref(product.category),
           },
           { name: product.title, path: `/product/${product.slug}` },
         ]}
       />
 
-      <Header back backHref={`/catalog?cat=${product.category}`} />
+      <Header back backHref={categoryHref(product.category)} />
       <main id="main" className="flex-1 [&>*]:w-full">
         <article className="mx-auto max-w-6xl px-4 sm:px-6 pb-16 lg:px-8">
           <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-16">
@@ -192,7 +203,7 @@ export default async function ProductPage({ params }: Params) {
             <section className="mt-16" aria-labelledby="related">
               <SectionHeading
                 id="related"
-                action={<TextLink href={`/catalog?cat=${product.category}`}>Усі товари</TextLink>}
+                action={<TextLink href={categoryHref(product.category)}>Усі товари</TextLink>}
               >
                 Вам також сподобається
               </SectionHeading>

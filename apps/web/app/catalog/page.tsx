@@ -1,69 +1,53 @@
 import type { Metadata } from 'next';
-import { Suspense } from 'react';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
-import { CatalogGrid } from '@/components/CatalogGrid';
-import { ItemListJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
+import { CatalogPage } from '@/components/CatalogPage';
 import { products, categories } from '@/lib/products';
-import { siteUrl } from '@/lib/format';
 
 export const dynamic = 'force-static';
 
 /*
-  /catalog — the full, filterable catalogue.
+  /catalog — every product, grouped by category.
 
   It used to be the home page. The jintea.pen home frame has no catalogue grid
-  on it at all: it shows one curated row and links onward with «УСІ ТОВАРИ →».
-  So the browse experience moved here, and every `?cat=` link in the header,
-  the footer and the product breadcrumbs now points at this route.
+  on it at all: it shows one curated row and links onward with «Усі товари».
+  So the browse experience moved here, and the ItemList structured data moved
+  with it — it describes this page's list of products.
 
-  The ItemList structured data moved with it — it describes this page's list of
-  products, and leaving it on a home page that no longer renders that list
-  would be a mismatch between the markup and what Google crawls.
+  Each category has its own page at /catalog/<category> (app/catalog/[category]).
+  `/catalog?cat=<slug>` was the old way to reach one and now 308s there
+  (next.config.mjs).
 */
+const TITLE = 'Каталог листового чаю та посуду';
+const DESCRIPTION =
+  'Увесь листовий чай і посуд Jintea: пуер, улун, зелений, червоний і білий чай, гайвані, чайники та піали. Доставка по Україні.';
+
 export const metadata: Metadata = {
-  title: 'Каталог',
-  description:
-    'Увесь листовий чай і посуд Jintea: пуер, улун, зелений, червоний і білий чай, гайвані, чайники та аксесуари. Доставка по Україні.',
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: '/catalog' },
   openGraph: {
     type: 'website',
-    title: 'Каталог',
-    description: 'Увесь листовий чай і посуд Jintea. Доставка по Україні.',
+    title: TITLE,
+    description: DESCRIPTION,
     url: '/catalog',
     locale: 'uk_UA',
+    // Setting openGraph here replaces the layout's, file-based card included.
+    images: [{ url: '/opengraph-image', alt: TITLE }],
   },
 };
 
-export default function CatalogPage() {
+export default function CatalogIndexPage() {
   return (
-    <>
-      <ItemListJsonLd products={products} siteUrl={siteUrl()} />
-      <BreadcrumbJsonLd
-        siteUrl={siteUrl()}
-        items={[
-          { name: 'Головна', path: '/' },
-          { name: 'Каталог', path: '/catalog' },
-        ]}
-      />
-      <Header title="Каталог" back />
-
-      <main id="main">
-        <h1 className="mx-auto max-w-6xl px-4 pt-4 sm:px-6 text-2xl text-foreground lg:px-8">
-          Каталог
-        </h1>
-        <Suspense
-          fallback={
-            <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16 text-sm text-muted-foreground lg:px-8">
-              Завантаження каталогу…
-            </div>
-          }
-        >
-          <CatalogGrid products={products} categories={categories} />
-        </Suspense>
-      </main>
-
-      <Footer />
-    </>
+    <CatalogPage
+      h1="Каталог чаю та посуду"
+      intro={
+        'Китайський листовий чай — пуер, улуни, зелений, червоний і білий чай — і посуд для гунфу ча: гайвані, чайники, піали та приладдя. Кожна категорія має власну сторінку з коротким описом.'
+      }
+      aboutHeading="Про каталог"
+      products={products}
+      categories={categories}
+      activeCat="all"
+      name="Каталог"
+      path="/catalog"
+    />
   );
 }

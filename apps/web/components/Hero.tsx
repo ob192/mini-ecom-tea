@@ -42,6 +42,15 @@ import { HeroVideo } from './HeroVideo';
 */
 const DEFAULT_HERO = '/video/hero-poster.jpg';
 const HERO_IMAGE = process.env.NEXT_PUBLIC_HERO_IMAGE || DEFAULT_HERO;
+/*
+  Describes the default still: seven cups of the set's teas, light to dark,
+  beside their seven packets on a tea tray. An override photo gets a neutral
+  description instead, since this file cannot know what it shows.
+*/
+const HERO_ALT =
+  HERO_IMAGE === DEFAULT_HERO
+    ? 'Сім піал із настоями чаю від світлого зеленого до темного пуеру поруч із сімома пакетами набору «Старт МІНІ» на чайній дошці'
+    : 'Набір «Старт МІНІ»';
 
 const STARTER_SLUG = 'set/start-mini-7';
 
@@ -73,7 +82,7 @@ export function Hero() {
       <div className="grid w-full items-stretch lg:grid-cols-2">
         {/* Order matters on phones: a strip of film, then the offer. */}
         <div className="relative order-1 min-h-55 overflow-hidden sm:min-h-70 md:min-h-80 lg:order-2 lg:min-h-150">
-          <Image src={HERO_IMAGE} alt="" fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+          <Image src={HERO_IMAGE} alt={HERO_ALT} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
           <HeroVideo />
           {/* The seam between the film and the block, so the edge is not a hard cut. */}
           <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent lg:bg-gradient-to-r" />

@@ -37,6 +37,7 @@ export function ProductCard({
   listId = 'catalog',
   listName = 'Каталог',
   index,
+  headingLevel = 3,
 }: {
   product: Product;
   priority?: boolean;
@@ -44,7 +45,10 @@ export function ProductCard({
   listId?: string;
   listName?: string;
   index?: number;
+  /** 3 under a section heading; 2 when the grid sits straight under the H1. */
+  headingLevel?: 2 | 3;
 }) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
   const { add } = useCart();
   const [added, setAdded] = useState(false);
 
@@ -87,7 +91,10 @@ export function ProductCard({
         <ProductImage
           src={product.image}
           category={product.category}
-          alt={`${product.title} — ${product.subtitle}`}
+          /* The title alone: Google reads an image link's alt as its anchor
+             text, and title + subtitle ran past 80 characters on half the
+             teaware. The subtitle is one tap away on the product page. */
+          alt={product.title}
           ratio="6 / 5"
           priority={priority}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px"
@@ -115,7 +122,7 @@ export function ProductCard({
           two-thirds furniture for a product people buy by eye. The full title
           is one tap away on the product page (T12).
         */}
-        <h3 className="min-w-0">
+        <Heading className="min-w-0">
           <Link
             href={`/product/${product.slug}`}
             onClick={handleSelect}
@@ -123,7 +130,7 @@ export function ProductCard({
           >
             {product.title}
           </Link>
-        </h3>
+        </Heading>
 
         {/*
           The tier chips are hidden on a phone. Four of them wrap to two rows in

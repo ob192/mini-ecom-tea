@@ -1,11 +1,10 @@
 'use client';
 
-import { useMemo, useState, useEffect } from 'react';
+import { useMemo, useEffect } from 'react';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import type { Product, Category } from '@/lib/types';
+import type { Product, Category, CategorySlug } from '@/lib/types';
 import { plural } from '@/lib/format';
-import { categoryLabel } from '@/lib/products';
+import { categoryHref, categoryLabel } from '@/lib/products';
 import { trackSelectCategory, trackViewItemList } from '@/lib/analytics';
 import { ProductCard } from './ProductCard';
 import { Truck } from 'lucide-react';
@@ -37,21 +36,28 @@ function FreeDeliveryBar() {
   );
 }
 
+/*
+  The category is a route, not a filter. It used to be `?cat=<slug>` read with
+  useSearchParams: one static HTML document for all twelve categories, so every
+  variant had the same title, H1 and description and canonicalised to /catalog,
+  and the server-rendered HTML always listed every product. Now each category
+  is its own statically generated page (app/catalog/[category]) and the chips
+  are plain links between them, which also gives crawlers a clean path to every
+  category from every one.
+*/
 export function CatalogGrid({
   products,
   categories,
+  activeCat = 'all',
 }: {
   products: Product[];
   categories: Category[];
+  activeCat?: CategorySlug | 'all';
 }) {
-  const searchParams = useSearchParams();
-  const [activeCat, setActiveCat] = useState<string>(searchParams.get('cat') ?? 'all');
-
-  useEffect(() => {
-    setActiveCat(searchParams.get('cat') ?? 'all');
-  }, [searchParams]);
-
-  const chips = useMemo(() => [{ slug: 'all', label: 'Всі' }, ...categories], [categories]);
+  const chips = useMemo(
+    () => [{ slug: 'all' as const, label: 'Всі' }, ...categories],
+    [categories],
+  );
 
   const filtered = useMemo(
     () => (activeCat === 'all' ? products : products.filter((p) => p.category === activeCat)),
@@ -92,34 +98,29 @@ export function CatalogGrid({
         From `lg` there is room to wrap and no scrolling is needed.
       */}
       <div className="sticky top-14 z-20 border-b border-border bg-background/95 py-3 backdrop-blur-md">
-        <div
+        <nav
           className="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-4 sm:px-6 [scrollbar-width:none] lg:flex-wrap lg:overflow-x-visible lg:px-8"
-          role="tablist"
-          aria-label="Фільтр за категорією"
+          aria-label="Категорії каталогу"
         >
           {chips.map((c) => {
             const active = activeCat === c.slug;
             return (
-              <button
+              <Link
                 key={c.slug}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => {
-                  setActiveCat(c.slug);
-                  trackSelectCategory(c.slug, c.label);
-                }}
-                className={`min-h-11 shrink-0 whitespace-nowrap rounded-md px-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                href={categoryHref(c.slug)}
+                aria-current={active ? 'page' : undefined}
+                onClick={() => trackSelectCategory(c.slug, c.label)}
+                className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-md px-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                   active
                     ? 'bg-primary text-primary-foreground ring-1 ring-foreground active:bg-primary-strong'
                     : 'bg-card text-muted-foreground hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10'
                 }`}
               >
                 {c.label}
-              </button>
+              </Link>
             );
           })}
-        </div>
+        </nav>
       </div>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6 pt-3 text-sm text-muted-foreground lg:px-8">
@@ -138,27 +139,37 @@ export function CatalogGrid({
           <section
             key={g.slug}
             className="mx-auto max-w-6xl px-4 sm:px-6 pb-10 pt-7 lg:px-8"
-            aria-labelledby={`cat-${g.slug}`}
+            aria-labelledby={activeCat === 'all' ? `cat-${g.slug}` : undefined}
           >
-            <SectionHeading
-              id={`cat-${g.slug}`}
-              className="scroll-mt-32"
-              action={
-                <span className="text-sm text-muted-foreground">{g.items.length}</span>
-              }
-            >
-              {categoryLabel(g.slug)}
-            </SectionHeading>
+            {/* A category page already names its category in the H1. */}
+            {activeCat === 'all' ? (
+              <SectionHeading
+                id={`cat-${g.slug}`}
+                className="scroll-mt-32"
+                action={
+                  <span className="text-sm text-muted-foreground">{g.items.length}</span>
+                }
+              >
+                {categoryLabel(g.slug)}
+              </SectionHeading>
+            ) : null}
 
-            <div className="mt-5 grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
-              {g.items.map((p, i) => (
+            <div
+              className={`grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-6 ${
+                activeCat === 'all' ? 'mt-5' : ''
+              }`}
+            >
+              {g.items.map((p) => (
                 <ProductCard
                   key={p.slug}
                   product={p}
-                  priority={activeCat !== 'all' && i < 4}
+                  // The first row is above the fold on every width: the LCP
+                  // candidate must not wait for lazy loading.
+                  priority={(positions.get(p.slug) ?? 99) < 4}
                   listId={listId}
                   listName={listName}
                   index={positions.get(p.slug)}
+                  headingLevel={activeCat === 'all' ? 3 : 2}
                 />
               ))}
             </div>

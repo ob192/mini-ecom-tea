@@ -9,6 +9,7 @@ import { SectionHeading } from '@/components/ui/section-heading';
 import { TextLink } from '@/components/ui/text-link';
 import { Eyebrow } from '@/components/ui/eyebrow';
 import { articles, getArticle } from '@/lib/journal';
+import { products } from '@/lib/products';
 import { descriptionParagraphs, siteUrl } from '@/lib/format';
 import { BRAND_NAME } from '@/lib/contacts';
 
@@ -89,7 +90,7 @@ export default async function ArticlePage({ params }: Params) {
           <div className="relative mt-8 aspect-video w-full overflow-hidden rounded-xl border border-border">
             <Image
               src={article.cover}
-              alt=""
+              alt={coverAlt(article.cover)}
               fill
               priority
               sizes="(max-width: 1024px) 100vw, 1200px"
@@ -123,4 +124,13 @@ export default async function ArticlePage({ params }: Params) {
       <Footer />
     </>
   );
+}
+
+/*
+  The covers are catalogue photographs (lib/journal.ts), so the honest
+  description of one is the product it shows. Anything else stays decorative.
+*/
+function coverAlt(cover: string): string {
+  const product = products.find((p) => p.images.includes(cover));
+  return product ? `${product.title} — ${product.subtitle}` : '';
 }

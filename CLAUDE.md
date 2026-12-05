@@ -92,9 +92,20 @@ This is the single source of truth for the catalog. `lib/products.ts` reads it a
   section: hero, the `ProductRail` («Оберіть свій чай»), the discover banner, the journal
   teaser, the Instagram band. **It is no longer the catalogue** — it shows one curated rail
   and links onward.
-- `/catalog` — the full, filterable catalogue (`CatalogGrid`), statically generated. This is
-  where the `?cat=` links in the header, footer and product breadcrumbs point, and where the
-  `ItemList` JSON-LD lives. It moved off `/` with the design; both are in the sitemap.
+- `/catalog` — the full catalogue (`CatalogGrid`), statically generated, with the `ItemList`
+  JSON-LD. It moved off `/` with the design.
+- `/catalog/[category]` — one static landing page per category, with its own title, H1,
+  description and an «Про …» section under the grid, all hand-written in
+  `lib/category-content.ts` (keep titles ≤50 and descriptions ≤140 characters; never state the
+  delivery threshold there). The filter chips are links between these pages, and every
+  internal category link goes through `categoryHref()` in `lib/products.ts`. They replaced
+  `/catalog?cat=<slug>`, which served one identical document for all twelve categories;
+  `next.config.mjs` 308s both `/catalog?cat=` and `/?cat=` here (its `CATEGORY_SLUGS` must
+  match `CATEGORY_ORDER`). `tests/category-pages.test.ts` pins all of it.
+- **The root layout declares no canonical.** Metadata is inherited, so a canonical there
+  becomes every page's canonical; each page sets its own. Product `<title>`s come from
+  `productMetaTitle()`, which drops or trims the subtitle to fit a Google result
+  (`tests/seo-metadata.test.ts`).
 - `/journal`, `/journal/[slug]` — Журнал. Articles are authored in `lib/journal.ts` (no CMS,
   same shape as the catalogue); `body` is newline-separated like a product `description`, so
   `descriptionParagraphs()` renders both. **The three articles are a first draft written from
@@ -273,7 +284,7 @@ is no longer upstream of anything.
   tab, an ad or search result pointing at a product) and, when there *was* a previous
   entry, it was usually Google — no API distinguishes that from one of our own pages, so
   back would have returned paid traffic to the auction. The default `/` is a floor, not
-  an answer; a product's parent is `/catalog?cat=<category>`, which must match the page's
+  an answer; a product's parent is `/catalog/<category>`, which must match the page's
   `BreadcrumbList` JSON-LD. `tests/back-navigation.test.ts` pins both.
 - **Bottom-anchored layers share `--cookie-notice-h`.** `components/CookieConsent.tsx`
   publishes the notice's height there while it is on screen; `.sticky-bar` (the mobile
