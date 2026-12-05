@@ -330,9 +330,17 @@ something that is not a product. None is a group today.
 
 Five of the sets were composed on 2026-12-05 from products already in the
 catalogue and priced at the plain sum of their contents (the owner chose no
-discount); `tests/sets.test.ts` pins each price to that sum. Their photos are
-**stand-ins**: a collage of the contents' own catalogue photos
-(`public/set/<slug>/1.jpg`), made until the assembled set is photographed. Purposes name an occasion or a format, never an effect on the
+discount); `tests/sets.test.ts` pins each price to that sum.
+
+Their first photo is a **poster of what is inside**, the way tea shops that
+sell sets well lead with one: the set's name, then every item as a circle cut
+from that product's own catalogue photo, with its weight on an amber tag and
+one line of notes taken from its own description. Same page colour, ink, square
+hairline cells and amber as the site; no claims, no prices baked in (a price
+on an image cannot follow a price change). `tools/set-posters/build.py`
+generates them — edit there and re-render, do not retouch the JPEGs. The second
+photo is a plain collage of the contents' photos. Both stand in until the
+assembled sets are photographed; a real photo then goes first. Purposes name an occasion or a format, never an effect on the
 body. `tests/sets.test.ts` fails on a missing slug or a group total that is not
 the plain sum.
 

@@ -46,8 +46,11 @@ function SetCell({ purpose }: { purpose: ResolvedPurpose }) {
   const href = `/product/${set.slug}`;
   return (
     <article className={`${cellClass} grid grid-cols-[7rem_1fr] sm:grid-cols-[10rem_1fr]`}>
-      {/* Not a second link: the set's name below is the one link to it. */}
-      <div className="relative min-h-36 border-r border-border">
+      {/* Not a second link: the set's name below is the one link to it.
+          Square and top-aligned rather than the cell's full height: a set's
+          first photo is a square poster of its contents (tools/set-posters),
+          which a tall crop cut through the middle of. */}
+      <div className="relative aspect-square self-start border-r border-b border-border">
         {set.image ? <Image src={set.image} alt="" fill sizes="160px" className="object-cover" /> : null}
       </div>
       <div className="flex min-w-0 flex-col gap-2 p-4">
