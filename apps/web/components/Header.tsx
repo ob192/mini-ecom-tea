@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useCart } from '@/context/CartContext';
-import { categories } from '@/lib/products';
+import { categories, categoryHref } from '@/lib/products';
 import type { Category } from '@/lib/types';
 import { Logo } from './Logo';
 import { Menu, ShoppingBag } from 'lucide-react';
@@ -88,7 +88,7 @@ export function Header({
             {navCategories.map((c) => (
               <Link
                 key={c.slug}
-                href={`/catalog?cat=${c.slug}`}
+                href={categoryHref(c.slug)}
                 className="whitespace-nowrap text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {c.label}
@@ -98,10 +98,12 @@ export function Header({
 
           <Link
             href="/cart"
-            aria-label={`Кошик${ready && count > 0 ? `, ${count} товарів` : ''}`}
             className="relative -mr-2 grid size-11 place-items-center rounded-md text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:ml-auto"
           >
-            <ShoppingBag className="size-5" />
+            {/* Visible-to-crawlers text rather than an aria-label: the same
+                name for assistive tech, and the link has anchor text. */}
+            <ShoppingBag className="size-5" aria-hidden />
+            <span className="sr-only">{`Кошик${ready && count > 0 ? `, ${count} товарів` : ''}`}</span>
             {ready && count > 0 ? (
               <span className="absolute right-0 top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground">
                 {count}
@@ -126,7 +128,7 @@ export function Header({
             {categories.map((c) => (
               <Link
                 key={c.slug}
-                href={`/catalog?cat=${c.slug}`}
+                href={categoryHref(c.slug)}
                 onClick={() => setMenuOpen(false)}
                 className="flex min-h-11 items-center rounded-md text-sm text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10"
               >

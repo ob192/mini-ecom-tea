@@ -80,13 +80,13 @@ describe('bottom-anchored layers', () => {
 });
 
 describe('legacy catalogue links', () => {
-  it('/?cat=<slug> redirects to the catalogue, preserving the filter', () => {
+  it('/?cat=<slug> redirects to the category page, preserving the filter', () => {
     return nextConfig.redirects!().then((rules) => {
       const rule = rules.find(
         (r) => r.source === '/' && r.has?.some((h) => h.type === 'query' && h.key === 'cat'),
       );
       expect(rule, '`/?cat=` no longer redirects — ad clicks land unfiltered').toBeDefined();
-      expect(rule!.destination).toBe('/catalog?cat=:cat');
+      expect(rule!.destination).toBe('/catalog/:cat');
       expect(rule!.permanent).toBe(true);
     });
   });

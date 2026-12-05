@@ -127,11 +127,15 @@ export function ProductGallery({
           <Image
             key={src}
             src={src}
-            alt={i === active ? alt : ''}
+            alt={photoAlt(alt, i)}
             aria-hidden={i !== active}
             fill
             sizes={sizes}
-            priority
+            /* Only the first photo is the LCP candidate. Preloading every photo
+               at high priority made them compete with it on a phone; the rest
+               still sit in the viewport (under opacity 0), so they load right
+               after without a preload. */
+            priority={i === 0}
             className={`object-cover transition-opacity duration-150 ${
  i === active ?'opacity-100' : 'opacity-0 pointer-events-none'
             }`}
@@ -178,7 +182,7 @@ export function ProductGallery({
                   : 'border border-border opacity-75 hover:opacity-100 active:opacity-100'
               }`}
             >
-              <Image src={src} alt="" fill sizes="64px" className="object-cover" />
+              <Image src={src} alt={photoAlt(alt, i)} fill sizes="64px" className="object-cover" />
             </button>
           ))}
 
@@ -263,6 +267,17 @@ export function ProductGallery({
  * point, dragging pans while zoomed, and — while at 1x — a horizontal swipe
  * moves to the next/prev photo and a vertical swipe dismisses the dialog.
  */
+/*
+  Every photo carries the product's description, numbered after the first.
+  Search engines read the alt of each image in the server-rendered HTML, and an
+  empty one hides that photo from image search. Assistive tech is unaffected:
+  the inactive layers are aria-hidden and the thumbnails sit inside buttons
+  that carry their own label.
+*/
+function photoAlt(alt: string, i: number): string {
+  return i === 0 ? alt : `${alt}, фото ${i + 1}`;
+}
+
 function ZoomableImage({
   images,
   active,
@@ -361,11 +376,10 @@ function ZoomableImage({
         <Image
           key={src}
           src={src}
-          alt={i === active ? alt : ''}
+          alt={photoAlt(alt, i)}
           aria-hidden={i !== active}
           fill
           sizes="100vw"
-          priority
           draggable={false}
           className={`object-contain transition-opacity duration-150 ${
  i === active ?'opacity-100' : 'opacity-0 pointer-events-none'

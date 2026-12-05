@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { categories } from '@/lib/products';
+import { categories, categoryHref } from '@/lib/products';
 import { Phone } from 'lucide-react';
 import { InstagramMark, TelegramMark, TikTokMark } from '@/components/BrandMarks';
 import { ContactLink } from './Analytics';
@@ -51,7 +51,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:flex lg:gap-16">
             <Column heading="Каталог">
               {categories.map((c) => (
-                <Link key={c.slug} href={`/catalog?cat=${c.slug}`} className={linkCls}>
+                <Link key={c.slug} href={categoryHref(c.slug)} className={linkCls}>
                   {c.label}
                 </Link>
               ))}
@@ -88,37 +88,37 @@ export function Footer() {
               channel="instagram"
               location="footer"
               href={INSTAGRAM_URL}
-              aria-label="Instagram"
               className="grid size-11 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
             >
               <InstagramMark className="size-5" />
+              <span className="sr-only">Instagram</span>
             </ContactLink>
             <ContactLink
               channel="tiktok"
               location="footer"
               href={TIKTOK_URL}
-              aria-label="TikTok"
               className="grid size-11 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
             >
               <TikTokMark className="size-5" />
+              <span className="sr-only">TikTok</span>
             </ContactLink>
             <ContactLink
               channel="telegram"
               location="footer"
               href={TELEGRAM_URL}
-              aria-label="Telegram"
               className="grid size-11 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
             >
               <TelegramMark className="size-5" />
+              <span className="sr-only">Telegram</span>
             </ContactLink>
             <ContactLink
               channel="phone"
               location="footer"
               href="tel:+380986575800"
-              aria-label="Телефон"
               className="grid size-11 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
             >
-              <Phone className="size-5" />
+              <Phone className="size-5" aria-hidden />
+              <span className="sr-only">Телефон</span>
             </ContactLink>
           </div>
         </div>

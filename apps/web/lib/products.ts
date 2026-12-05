@@ -81,6 +81,15 @@ export const categories: Category[] = CATEGORY_ORDER.filter((c) =>
     products.some((p) => p.category === c.slug),
 );
 
+/**
+ * The URL of a category's landing page (app/catalog/[category]); `all` is the
+ * catalogue itself. Every internal link to a category goes through this — the
+ * old `/catalog?cat=<slug>` form only survives as a redirect.
+ */
+export function categoryHref(slug: CategorySlug | 'all'): string {
+  return slug === 'all' ? '/catalog' : `/catalog/${slug}`;
+}
+
 export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
@@ -177,4 +186,41 @@ export const CAT_TONE: Record<CategorySlug, { a: string; b: string; label: strin
 
 export function tone(slug: string) {
   return CAT_TONE[slug as CategorySlug] ?? CAT_TONE.green;
+}
+
+/** Characters of product title before the layout's « · Jintea» suffix (~580px in total). */
+export const PRODUCT_TITLE_BUDGET = 45;
+
+/** True when some word of three letters or more appears twice («Шу Пуер … зрілий пуер»). */
+function repeatsWord(text: string): boolean {
+  const words = text.toLowerCase().match(/[\p{L}ʼ']{3,}/gu) ?? [];
+  return new Set(words).size !== words.length;
+}
+
+/**
+ * The <title> of a product page, without the brand suffix.
+ *
+ * `title — subtitle` reads best, but Google cuts a title at about 580px — some
+ * 50 Cyrillic characters with « · Jintea» — and on many teas the subtitle
+ * repeats a word of the name. So this takes the first candidate that fits and
+ * does not repeat itself: the whole subtitle, then its first clause, then the
+ * category, and finally the bare name.
+ */
+export function productMetaTitle(product: Product): string {
+  const candidates: string[] = [];
+  if (product.subtitle) {
+    candidates.push(`${product.title} — ${product.subtitle}`);
+    // A clause, not a fragment: «гайвань, чахай і дві піали» must not
+    // shrink to «гайвань».
+    const head = product.subtitle.split(',')[0].trim();
+    if (head.length >= 12 && head !== product.subtitle) candidates.push(`${product.title} — ${head}`);
+  }
+  // The category, unless the name already says it («Скляна піала — піали»).
+  const label = categoryLabel(product.category).toLowerCase();
+  if (!product.title.toLowerCase().includes(label.slice(0, 4))) {
+    candidates.push(`${product.title} — ${label}`);
+  }
+  return (
+    candidates.find((c) => c.length <= PRODUCT_TITLE_BUDGET && !repeatsWord(c)) ?? product.title
+  );
 }

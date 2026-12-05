@@ -10,7 +10,17 @@ import type { Article } from '@/lib/journal';
   one — a second anchor to the same href would add a duplicate tab stop and a
   duplicate entry in a screen reader's link list for no benefit.
 */
-export function ArticleCard({ article, priority = false }: { article: Article; priority?: boolean }) {
+export function ArticleCard({
+  article,
+  priority = false,
+  headingLevel = 3,
+}: {
+  article: Article;
+  priority?: boolean;
+  /** 3 under a section heading; 2 when the cards sit straight under the page H1. */
+  headingLevel?: 2 | 3;
+}) {
+  const Heading = headingLevel === 2 ? 'h2' : 'h3';
   return (
     <article>
       <Link href={`/journal/${article.slug}`} className="group flex flex-col gap-3.5">
@@ -29,9 +39,9 @@ export function ArticleCard({ article, priority = false }: { article: Article; p
           {article.category}
         </p>
 
-        <h3 className="m-0 text-xl normal-case tracking-normal text-foreground transition-colors group-hover:text-primary-subtle-foreground">
+        <Heading className="m-0 text-xl normal-case tracking-normal text-foreground transition-colors group-hover:text-primary-subtle-foreground">
           {article.title}
-        </h3>
+        </Heading>
 
         <span className="text-sm font-medium text-muted-foreground underline decoration-border-strong underline-offset-4 transition-colors group-hover:decoration-primary-subtle-foreground">
           Читати

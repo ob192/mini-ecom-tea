@@ -8,9 +8,9 @@ import { Thermometer } from 'lucide-react';
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
-  title: 'Як заварювати',
+  title: 'Як заварювати китайський чай',
   description:
-    'Три способи заварювання китайського чаю: Гун Фу Ча, метод настоювання та заварювання в термосі. Температура води для кожного виду чаю.',
+    'Три способи заварити китайський чай: Гун Фу Ча, настоювання і термос. Температура води для кожного виду чаю.',
   alternates: { canonical: '/brewing' },
 };
 

@@ -42,6 +42,16 @@ const ALIAS_HOSTS = ['jintea.shop', 'www.jintea.shop', 'jintea.restreto-labs.com
  */
 const PLAYGROUND_IS_DEV_ONLY = process.env.NODE_ENV === 'production';
 
+/**
+ * Category slugs a legacy `?cat=` link may name, in CATEGORY_ORDER's order
+ * (lib/products.ts). This file cannot import TypeScript, so the list is
+ * repeated here; tests/category-pages.test.ts fails if the two drift.
+ */
+export const CATEGORY_SLUGS = [
+  'puer', 'oolong', 'green', 'red', 'white', 'set',
+  'gaiwan', 'teapot', 'piala', 'accessory', 'figurine', 'herbal',
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
@@ -49,6 +59,25 @@ const nextConfig = {
   images: {
     remotePatterns: [],
     formats: ['image/avif', 'image/webp'],
+  },
+  /*
+    Production already sends HSTS (the live host answers with
+    `strict-transport-security: max-age=63072000`), so it is not repeated here.
+    A Content-Security-Policy is deliberately absent: GTM loads tags that are
+    edited outside this repo (GA4, the Meta pixel), and a policy written here
+    would silently block whatever the container adds next.
+  */
+  async headers() {
+    return [
+      {
+        source: '/:path*',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+        ],
+      },
+    ];
   },
   async rewrites() {
     return {
@@ -82,11 +111,32 @@ const nextConfig = {
         Fix the Ads final URL too (see docs/HANDOFF.md) — a redirect on every paid
         click is a wasted round trip. This exists for the links already out in
         the world: the ads, whatever Google has indexed, bookmarks.
+
+        `/catalog?cat=<slug>` then had its own turn as the category URL, until
+        categories became real pages at /catalog/<slug>: one static document
+        served all twelve filters, with one title, one H1 and a canonical of
+        /catalog, so no category could rank for its own name. Both legacy forms
+        now go straight to the category page in a single hop.
+      */
+      ...['/', '/catalog'].map((source) => ({
+        source,
+        has: [{ type: 'query', key: 'cat', value: `(?<cat>${CATEGORY_SLUGS.join('|')})` }],
+        destination: '/catalog/:cat',
+        permanent: true,
+      })),
+      /*
+        `/?cat=all`, a retired slug or a typo: the whole catalogue. Only from
+        `/` — Next.js carries the incoming query over to the destination, so
+        the same rule on /catalog would redirect /catalog?cat=all to itself
+        forever. On /catalog an unknown `cat` is simply ignored, and the page's
+        canonical is /catalog. (The same pass-through is why a category
+        redirect lands on /catalog/oolong?cat=oolong: harmless, the canonical
+        is clean, and it is what keeps a gclid on a paid click.)
       */
       {
         source: '/',
-        has: [{ type: 'query', key: 'cat', value: '(?<cat>[^&]+)' }],
-        destination: '/catalog?cat=:cat',
+        has: [{ type: 'query', key: 'cat' }],
+        destination: '/catalog',
         permanent: true,
       },
     ];

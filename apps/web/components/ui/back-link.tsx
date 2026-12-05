@@ -17,7 +17,7 @@ import Link from 'next/link';
       previous entry is the search results", so honouring history would send
       paid traffic back to the auction it was bought from.
 
-  A link has neither failure. The product page passes `/catalog?cat=<category>`,
+  A link has neither failure. The product page passes `/catalog/<category>`,
   so a visitor who came from the filtered catalogue lands back on that filter —
   the case history-back existed to serve — and one who came from outside gets
   the catalogue instead of an exit. It also agrees with the `BreadcrumbList`

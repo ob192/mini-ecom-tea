@@ -77,6 +77,7 @@ export function WebSiteJsonLd({ siteUrl }: { siteUrl: string }) {
             data={{
                 '@context': 'https://schema.org',
                 '@type': 'WebSite',
+                '@id': `${siteUrl}/#website`,
                 name: BRAND_NAME,
                 alternateName: `${BRAND_NAME} — листовий чай`,
                 url: siteUrl,
@@ -95,16 +96,19 @@ export function WebSiteJsonLd({ siteUrl }: { siteUrl: string }) {
 export function ItemListJsonLd({
                                    products,
                                    siteUrl,
+                                   name = 'Каталог',
                                }: {
     products: Product[];
     siteUrl: string;
+    /** What this list is: «Каталог», or a category label on its own page. */
+    name?: string;
 }) {
     return (
         <JsonLd
             data={{
                 '@context': 'https://schema.org',
                 '@type': 'ItemList',
-                name: `Каталог ${BRAND_NAME}`,
+                name: `${name} ${BRAND_NAME}`,
                 numberOfItems: products.length,
                 itemListElement: products.map((p, i) => ({
                     '@type': 'ListItem',
@@ -130,8 +134,10 @@ export function OrganizationJsonLd({ siteUrl }: { siteUrl: string }) {
                 name: BRAND_NAME,
                 description: 'Колекційний листовий чай прямих поставок з Юньнані й Тайваню.',
                 url: siteUrl,
-                // app/icon.svg is the only logo asset that exists; /icon.png 404s.
-                logo: `${siteUrl}/icon.svg`,
+                // A raster logo: app/apple-icon.png (180×180, opaque). Google's
+                // logo guidelines ask for at least 112×112 in a format Google
+                // Images indexes; the 64px app/icon.svg is the favicon.
+                logo: `${siteUrl}/apple-icon.png`,
                 email: CONTACT_EMAIL,
                 telephone: '+380986575800',
                 sameAs: [INSTAGRAM_URL, TIKTOK_URL, TELEGRAM_URL],
@@ -155,7 +161,7 @@ export function ProductJsonLd({ product, siteUrl }: { product: Product; siteUrl:
             ? 'https://schema.org/InStock'
             : 'https://schema.org/OutOfStock',
         itemCondition: 'https://schema.org/NewCondition',
-        seller: { '@type': 'Organization', name: BRAND_NAME },
+        seller: { '@type': 'Organization', name: BRAND_NAME, '@id': `${siteUrl}/#organization` },
         shippingDetails: shippingDetails(price),
         hasMerchantReturnPolicy: RETURN_POLICY,
     });
@@ -174,6 +180,8 @@ export function ProductJsonLd({ product, siteUrl }: { product: Product; siteUrl:
             data={{
                 '@context': 'https://schema.org',
                 '@type': 'Product',
+                '@id': `${url}#product`,
+                url,
                 name: product.title,
                 description: flattenDescription(product.description),
                 category: categoryLabel(product.category),
@@ -215,8 +223,8 @@ export function ArticleJsonLd({ article, siteUrl }: { article: Article; siteUrl:
                     '@type': 'WebPage',
                     '@id': `${siteUrl}/journal/${article.slug}`,
                 },
-                author: { '@type': 'Organization', name: BRAND_NAME },
-                publisher: { '@type': 'Organization', name: BRAND_NAME },
+                author: { '@type': 'Organization', name: BRAND_NAME, '@id': `${siteUrl}/#organization` },
+                publisher: { '@type': 'Organization', name: BRAND_NAME, '@id': `${siteUrl}/#organization` },
             }}
         />
     );

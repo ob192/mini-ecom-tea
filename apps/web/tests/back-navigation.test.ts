@@ -55,13 +55,13 @@ describe('the back affordance', () => {
 });
 
 describe('parents of the pages a visitor is most likely to land on cold', () => {
-  it('a product page points back to its own filtered catalogue', () => {
-    expect(product).toMatch(/<Header back backHref=\{`\/catalog\?cat=\$\{product\.category\}`\} \/>/);
+  it('a product page points back to its own category page', () => {
+    expect(product).toMatch(/<Header back backHref=\{categoryHref\(product\.category\)\} \/>/);
   });
 
   it("and that agrees with the page's BreadcrumbList JSON-LD", () => {
     // Google is shown one parent and the visitor another only if these drift.
-    expect(product).toMatch(/path: `\/catalog\?cat=\$\{product\.category\}`/);
+    expect(product).toMatch(/path: categoryHref\(product\.category\)/);
   });
 
   it('the cart and the checkout stay inside the funnel', () => {

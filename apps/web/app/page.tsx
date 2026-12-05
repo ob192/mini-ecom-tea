@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Hero } from '@/components/Hero';
@@ -13,6 +14,10 @@ import { ADVERTISED_CATEGORIES } from '@/lib/merchant-feed';
 import { articlesByDate } from '@/lib/journal';
 
 export const dynamic = 'force-static';
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 /*
   Home, section for section:

@@ -22,7 +22,7 @@ import {
 export const dynamic = 'force-static';
 
 export const metadata: Metadata = {
-  title: 'Контакти',
+  title: 'Контакти: телефон, Telegram, Instagram',
   description: `Зв’яжіться з ${BRAND_NAME} за телефоном, в Instagram, TikTok або Telegram.`,
   alternates: { canonical: '/contacts' },
 };
