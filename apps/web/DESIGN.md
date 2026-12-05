@@ -320,10 +320,19 @@ The site is laid out as cells of one hairline grid, like a printed price list.
 
 ### Sets by purpose
 
-`lib/sets.ts` groups sets by occasion. A purpose is either a real set product
-(its own price) or a group of separate products shown with the plain sum,
-labelled «Разом окремо» — never a bundle price or a discount, because no such
-product exists. Purposes name an occasion or a format, never an effect on the
+`lib/sets.ts` groups sets by occasion: seven purposes, each a real set
+product. The home page shows them as «Набори під різні цілі»; on `/catalog/set`
+they order the grid, and every set card's eyebrow names its purpose («Знайти
+свій улун») instead of the category, so the page is not the same seven sets
+twice. A purpose may instead be a group of separate products shown with the
+plain sum, labelled «Разом окремо» — never a bundle price or a discount for
+something that is not a product. None is a group today.
+
+Five of the sets were composed on 2026-12-05 from products already in the
+catalogue and priced at the plain sum of their contents (the owner chose no
+discount); `tests/sets.test.ts` pins each price to that sum. Their photos are
+**stand-ins**: a collage of the contents' own catalogue photos
+(`public/set/<slug>/1.jpg`), made until the assembled set is photographed. Purposes name an occasion or a format, never an effect on the
 body. `tests/sets.test.ts` fails on a missing slug or a group total that is not
 the plain sum.
 

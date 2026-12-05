@@ -52,11 +52,13 @@ function SetCell({ purpose }: { purpose: ResolvedPurpose }) {
       </div>
       <div className="flex min-w-0 flex-col gap-2 p-4">
         <h3 className="text-lg font-semibold">{purpose.title}</h3>
-        <p className="text-sm">
-          <Link href={href} className="font-medium underline underline-offset-4 hover:text-primary-subtle-foreground">
-            {set.title}
-          </Link>
-        </p>
+        {/* The cell's one link, so it is a full 44px target rather than a line of text. */}
+        <Link
+          href={href}
+          className="-my-1 flex min-h-11 items-center text-sm font-medium underline underline-offset-4 hover:text-primary-subtle-foreground active:text-primary-subtle-foreground"
+        >
+          {set.title}
+        </Link>
         <p className="text-sm text-muted-foreground text-pretty">{purpose.note}</p>
         <p className="mt-auto pt-2 text-lg font-semibold tabular-nums">{uah(purpose.total)}</p>
       </div>

@@ -32,6 +32,40 @@ describe('sets by purpose', () => {
     }
   });
 
+  /*
+    The five sets added on 2026-12-05 are priced at the plain sum of what is
+    inside, at the catalogue's own prices — the owner chose no discount. If a
+    component's price changes, this fails, and the set's price is a decision
+    to make again rather than something that drifts.
+  */
+  it('the composed sets cost exactly the sum of their contents', () => {
+    const price = (slug: string, weight?: number) => {
+      const p = getProduct(slug)!;
+      if (weight == null) return p.price!;
+      return p.priceTiers.find((t) => t.weight === weight)!.price;
+    };
+    const contents: Record<string, [string, number?][]> = {
+      'set/oolongs-light-to-dark': [
+        ['oolong/jinxuan-oolong', 25], ['oolong/tieguanyin-5', 25], ['oolong/dongding-oolong', 25], ['oolong/dahongpao-rougui', 25],
+      ],
+      'set/red-and-white': [
+        ['red/dianhong-first-grade', 25], ['red/da-jin-zhen-gushu-hongcha', 25], ['white/lao-baicha-shoumei', 25], ['white/gushu-baicha-yueguangbai', 25],
+      ],
+      'set/shu-or-sheng': [['puer/jingmai-qiaomu-shu', 25], ['puer/gongting-gongbing-shu', 25], ['puer/naka-gushu-shengcha', 25]],
+      'set/flower-cakes': [
+        ['puer/moli-shu-jasmine'], ['puer/juhua-shu-chrysanthemum'], ['puer/hongfen-meigui-shu-rose'], ['puer/chenpi-shu-mandarin'],
+      ],
+      'set/gongfu-start': [
+        ['gaiwan/porcelain-110ml'], ['accessory/chahai-glass-285ml'], ['piala/porcelain-50ml'], ['piala/porcelain-50ml'],
+        ['accessory/strainer-steel'], ['oolong/tieguanyin-5', 25],
+      ],
+    };
+    for (const [slug, items] of Object.entries(contents)) {
+      const sum = items.reduce((s, [c, w]) => s + price(c, w), 0);
+      expect(getProduct(slug)?.price, slug).toBe(sum);
+    }
+  });
+
   it('a group total is the plain sum of single prices — no invented discount', () => {
     for (const p of resolvePurposes()) {
       const sum = p.items.reduce((s, i) => s + (i.price ?? 0), 0);
