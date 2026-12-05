@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Rebuild public/set/start-mini-7/1.jpg — the card image for the «Старт МІНІ» set.
+# Rebuild public/set/start-mini-7/1.jpg — the card image for the «Перше знайомство» starter set (once «Старт МІНІ»).
 #
 #   ./tools/catalogue/build-set-card.sh
 #

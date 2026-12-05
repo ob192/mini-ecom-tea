@@ -45,13 +45,12 @@ describe('sets by purpose', () => {
       return p.priceTiers.find((t) => t.weight === weight)!.price;
     };
     const contents: Record<string, [string, number?][]> = {
-      'set/oolongs-light-to-dark': [
-        ['oolong/jinxuan-oolong', 25], ['oolong/tieguanyin-5', 25], ['oolong/dongding-oolong', 25], ['oolong/dahongpao-rougui', 25],
+      'set/energy': [['red/dianhong-first-grade', 25], ['oolong/dahongpao-rougui', 25], ['puer/jingmai-qiaomu-shu', 25]],
+      'set/focus': [
+        ['green/longjing-cha', 25], ['oolong/jinxuan-oolong', 25], ['oolong/tieguanyin-5', 25], ['oolong/dongding-oolong', 25],
       ],
-      'set/red-and-white': [
-        ['red/dianhong-first-grade', 25], ['red/da-jin-zhen-gushu-hongcha', 25], ['white/lao-baicha-shoumei', 25], ['white/gushu-baicha-yueguangbai', 25],
-      ],
-      'set/shu-or-sheng': [['puer/jingmai-qiaomu-shu', 25], ['puer/gongting-gongbing-shu', 25], ['puer/naka-gushu-shengcha', 25]],
+      'set/calm': [['oolong/gaba-oolong', 25], ['white/lao-baicha-shoumei', 25], ['oolong/tieguanyin-4', 25]],
+      'set/day-and-night': [['red/dianhong-first-grade', 25], ['oolong/gaba-oolong', 25], ['white/lao-baicha-shoumei', 25]],
       'set/flower-cakes': [
         ['puer/moli-shu-jasmine'], ['puer/juhua-shu-chrysanthemum'], ['puer/hongfen-meigui-shu-rose'], ['puer/chenpi-shu-mandarin'],
       ],

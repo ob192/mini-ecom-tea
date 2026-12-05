@@ -65,9 +65,9 @@ add "piala/porcelain-trapezoid-70ml"  "Піала фарфор ${LQ}Трапец
 # Sets. Both source folders headline without an em-dash, so the parser finds no
 # SEO title and the fallback below is what ships.
 add "set/travel-mountains-3in1"       "Travel${NB}набір ${LQ}Гори Китаю${RQ} 3${NB}в${NB}1 (у кейсі)" \
-                                                                                          "Travel-набір «Гори Китаю», 3-в-1" \
+                                                                                          "Набір «Чай із собою»: дорожній посуд 3-в-1" \
                                                                                           ""
-add "set/start-mini-7"                "Набір старт Міні"                                  "Набір «Старт МІНІ», 7 видів по 10 г" \
+add "set/start-mini-7"                "Набір старт Міні"                                  "Набір «Перше знайомство», 7 видів по 10 г" \
                                                                                           ""
 
 # Gaiwans — six of them, differing mainly by volume, hence the overrides.

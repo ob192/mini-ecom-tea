@@ -14,9 +14,13 @@ import { getProduct } from './products';
     use today: the two groups the first version showed (gongfu teaware, daily
     puer) became real sets on 2026-12-05, which is the intended path.
 
-  Purposes describe an occasion or a format, never an effect on the body: the
-  catalogue has no evidence for claims like «антистрес» or «фокус», and the
-  shop does not make them. Every slug must exist; `tests/sets.test.ts` fails on
+  The tea sets are named by function, as the competitor's are («Бадьорість»,
+  «Фокус», «Спокій», «День і ніч»; owner's call, 2026-12-05), but the copy
+  stays on what is true of the leaf: caffeine, roast, strength, time of day.
+  No medical or therapeutic claims — «антистрес», «знімає тривогу»,
+  «заспокоює нервову систему», «покращує пам'ять» — because the catalogue has
+  no evidence for them and Ukrainian food law and ad policies treat them as
+  health claims. Every slug must exist; `tests/sets.test.ts` fails on
   a renamed or deleted product rather than letting a purpose quietly empty out.
 */
 export interface Purpose {
@@ -30,42 +34,49 @@ export interface Purpose {
 export const PURPOSES: Purpose[] = [
   {
     id: 'first',
-    title: 'Перше знайомство',
+    title: 'Новачкам',
     note: 'Сім сортів по 10 г: шу пуер, габа, два улуни, зелений, червоний і білий.',
     kind: 'set',
     slugs: ['set/start-mini-7'],
   },
   {
-    id: 'oolongs',
-    title: 'Знайти свій улун',
-    note: 'Чотири улуни по 25 г, від вершкового Цзінь Сюаня до скельного Жоу Гуя.',
+    id: 'energy',
+    title: 'Замість кави',
+    note: 'Червоний чай, скельний улун і шу пуер по 25 г — найміцніші настої в каталозі.',
     kind: 'set',
-    slugs: ['set/oolongs-light-to-dark'],
+    slugs: ['set/energy'],
   },
   {
-    id: 'puer',
-    title: 'Зрозуміти пуер',
-    note: 'Два зрілі шу й сирий шен Нака по 25 г, щоб порівняти їх поруч.',
+    id: 'focus',
+    title: 'Для роботи й навчання',
+    note: 'Зелений Лунцзин і три світлі улуни по 25 г: легкі настої на весь робочий день.',
     kind: 'set',
-    slugs: ['set/shu-or-sheng'],
+    slugs: ['set/focus'],
   },
   {
-    id: 'red-white',
-    title: 'Від щоденного до гушу',
-    note: 'Червоний і білий чай: у кожній парі щоденний сорт і сорт зі стародавніх дерев.',
+    id: 'calm',
+    title: 'На вечір',
+    note: 'ГАБА, витриманий Шоу Мей і Тегуань Інь по 25 г — м’які, теплі, без терпкості.',
     kind: 'set',
-    slugs: ['set/red-and-white'],
+    slugs: ['set/calm'],
+  },
+  {
+    id: 'day-night',
+    title: 'На весь день',
+    note: 'Червоний чай зранку, ГАБА вдень, білий увечері — по 25 г.',
+    kind: 'set',
+    slugs: ['set/day-and-night'],
   },
   {
     id: 'flowers',
-    title: 'Пуер із квітами',
+    title: 'Для компанії',
     note: 'Чотири млинці по 100 г: жасмин, хризантема, троянда, мандаринова шкірка.',
     kind: 'set',
     slugs: ['set/flower-cakes'],
   },
   {
     id: 'gongfu',
-    title: 'Гунфу вдома',
+    title: 'Перший посуд',
     note: 'Гайвань, чахай, дві піали, ситечко й 25 г Тегуань Інь для першої церемонії.',
     kind: 'set',
     slugs: ['set/gongfu-start'],

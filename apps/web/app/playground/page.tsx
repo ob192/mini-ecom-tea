@@ -220,7 +220,7 @@ export default function PlaygroundReference() {
         <div>
           <TypeRow step="text-5xl" role="Заголовок першого екрана (від sm)" sample="Чай, який варто заварити" />
           <TypeRow step="text-4xl" role="Заголовок першого екрана на телефоні" sample="Чай, який варто заварити" />
-          <TypeRow step="text-3xl" role="Заголовок сторінки (h1); заголовок секції від sm" sample="Набір «Старт МІНІ»" />
+          <TypeRow step="text-3xl" role="Заголовок сторінки (h1); заголовок секції від sm" sample="Набір «Перше знайомство»" />
           <TypeRow step="text-2xl" role="Заголовок секції на телефоні; заголовок блока" sample="Оберіть свій чай" />
           <TypeRow step="text-xl" role="Заголовок картки, заголовок діалогу" sample="Шу пуер Цзінмай Цяому" />
           <TypeRow step="text-lg" role="Назва пункту, підсумок акордеона" sample="Приготування" />
@@ -576,7 +576,7 @@ export default function PlaygroundReference() {
                   <Check /> В наявності
                 </Badge>
               </div>
-              <CardTitle>Набір «Старт МІНІ»</CardTitle>
+              <CardTitle>Набір «Перше знайомство»</CardTitle>
               <CardDescription>
                 Сім сортів по 10 г, разом 70 г — дві повні церемонії з кожного.
               </CardDescription>
