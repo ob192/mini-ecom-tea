@@ -88,10 +88,13 @@ This is the single source of truth for the catalog. `lib/products.ts` reads it a
 
 ## Routing
 
-- `/` — home (`app/page.tsx`). Follows the `Home Page` frame in jintea.pen section for
-  section: hero, the `ProductRail` («Оберіть свій чай»), the discover banner, the journal
-  teaser, the Instagram band. **It is no longer the catalogue** — it shows one curated rail
-  and links onward.
+- `/` — home (`app/page.tsx`): hero (offer: the starter set), «З чого почнете?»
+  (`StartFork`: newcomer to the set, everyone else to the catalogue), the category cells,
+  `ProductRail` («Оберіть свій чай», a cell grid of eight teas), «Набори під різні цілі»
+  (`SetsByPurpose`, data in `lib/sets.ts`), the discover banner, the journal teaser, the
+  Instagram band. **It is not the catalogue** — it shows one curated block and links onward.
+  `SetsByPurpose` also renders on `/catalog/set`. A purpose is a real set product or a group
+  of separate products priced as their plain sum, never an invented bundle price.
 - `/catalog` — the full catalogue (`CatalogGrid`), statically generated, with the `ItemList`
   JSON-LD. It moved off `/` with the design.
 - `/catalog/[category]` — one static landing page per category, with its own title, H1,
@@ -303,11 +306,15 @@ is no longer upstream of anything.
   `touch-action: manipulation` from the base layer. Target sizes are guarded by
   `pointer-coarse:`, never by a breakpoint — a tablet in landscape is wide *and*
   touched.
-- Depth is the surface step (`background` → `subtle` → `card`) plus a hairline;
-  a surface is set apart by its colour **or** a border, never both. Shadows are
-  for overlays (`shadow-xl`) and for the mobile buy bar (`shadow-up`). Radii are
-  Tailwind's own: `rounded-md` (6px) on controls, `rounded-xl` (12px) on cards and
-  images. The old near-square scale is gone — a 6px card is now off-system.
+- **Square, on one hairline grid** («Лінійка», the owner's choice on 2026-12-05).
+  Radii are two roles, `rounded-control` and `rounded-surface`, both 0; `@theme`
+  drops Tailwind's radius scale (`--radius-*: initial`), so a habitual
+  default-scale radius class compiles to nothing and the design-system audit
+  flags it. `rounded-full` survives only on a radio's disc. Sections are cells
+  of `CellGrid` (`components/ui/cell-grid.tsx`): the grid draws top/left
+  hairlines, each cell its right/bottom, and a cell sits on the page colour —
+  the lines are the separation, never also a `bg-card` surface. Shadows are
+  for overlays (`shadow-xl`) and the mobile buy bar (`shadow-up`).
 - **A dark band is a `.dark` block.** `class="dark"` on a section switches every
   semantic token inside it, so primitives turn dark on their own and no `dark:`
   colour class is needed. The footer and the discover banner are the two blocks.

@@ -15,7 +15,7 @@ export function SuccessView() {
       id="main"
       className="mx-auto flex w-full max-w-xl flex-1 flex-col items-center px-4 pb-8 pt-16 text-center sm:px-6 lg:pt-24"
     >
-      <div className="mb-4 flex size-24 items-center justify-center rounded-full bg-primary text-primary-foreground">
+      <div className="mb-4 flex size-24 items-center justify-center rounded-control bg-primary text-primary-foreground">
         <Check className="size-10" />
       </div>
       <h1 className="max-w-[18ch] text-3xl font-semibold text-foreground lg:text-3xl">

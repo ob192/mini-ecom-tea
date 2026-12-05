@@ -14,7 +14,7 @@ export function ProductGallery({
   alt,
   video = null,
   ratio = '4 / 5',
-  radius = 22,
+  radius = 0,
   sizes = '(max-width: 480px) 100vw, (max-width: 1024px) 720px, 520px',
 }: {
   images: string[];
@@ -103,11 +103,11 @@ export function ProductGallery({
                 aria-label={`Відтворити відео: ${video.label}`}
                 className="absolute inset-0 grid place-items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
               >
-                <span className="grid size-16 place-items-center rounded-full bg-inverse/55 text-inverse-foreground backdrop-blur-sm transition hover:bg-inverse/70 active:bg-inverse/80">
+                <span className="grid size-16 place-items-center rounded-control bg-inverse/55 text-inverse-foreground backdrop-blur-sm transition hover:bg-inverse/70 active:bg-inverse/80">
                   <Play className="size-7 translate-x-0.5" strokeWidth={1.7} fill="currentColor" />
                 </span>
               </button>
-              <span className="pointer-events-none absolute bottom-3 left-3 right-3 truncate rounded-full bg-inverse/60 px-3 py-1 text-xs text-inverse-foreground backdrop-blur-sm">
+              <span className="pointer-events-none absolute bottom-3 left-3 right-3 truncate rounded-control bg-inverse/60 px-3 py-1 text-xs text-inverse-foreground backdrop-blur-sm">
                 {video.label}
               </span>
             </>
@@ -161,7 +161,7 @@ export function ProductGallery({
           the 4.5:1 text bar and the 3:1 non-text one. Text pills are /60
           (4.5:1 against any pixel in the image) and icon chips /55 (3.8:1).
         */}
-        <span className="absolute bottom-3 right-3 flex items-center justify-center size-9 rounded-full bg-inverse/55 text-inverse-foreground backdrop-blur-sm transition opacity-100 pointer-fine:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+        <span className="absolute bottom-3 right-3 flex items-center justify-center size-9 rounded-control bg-inverse/55 text-inverse-foreground backdrop-blur-sm transition opacity-100 pointer-fine:opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
           <ZoomIn className="size-5" strokeWidth={1.7} />
         </span>
       </button>
@@ -176,7 +176,7 @@ export function ProductGallery({
               onClick={() => setActive(i)}
               aria-pressed={i === active}
               aria-label={`Фото ${i + 1}`}
-              className={`relative shrink-0 size-16 rounded-xl overflow-hidden transition ${
+              className={`relative shrink-0 size-16 rounded-surface overflow-hidden transition ${
  i === active
  ?'ring-2 ring-ring ring-offset-0'
                   : 'border border-border opacity-75 hover:opacity-100 active:opacity-100'
@@ -194,7 +194,7 @@ export function ProductGallery({
               onClick={() => setActive(videoIndex)}
               aria-pressed={videoActive}
               aria-label={`Відео: ${video.label}`}
-              className={`relative shrink-0 size-16 overflow-hidden rounded-xl bg-inverse transition ${
+              className={`relative shrink-0 size-16 overflow-hidden rounded-surface bg-inverse transition ${
                 videoActive
                   ? 'ring-2 ring-ring ring-offset-0'
                   : 'border border-border opacity-75 hover:opacity-100 active:opacity-100'
@@ -202,7 +202,7 @@ export function ProductGallery({
             >
               <Image src={video.poster} alt="" fill sizes="64px" className="object-cover" />
               <span className="absolute inset-0 grid place-items-center">
-                <span className="grid size-7 place-items-center rounded-full bg-inverse/60 text-inverse-foreground backdrop-blur-sm">
+                <span className="grid size-7 place-items-center rounded-control bg-inverse/60 text-inverse-foreground backdrop-blur-sm">
                   <Play className="size-3.5 translate-x-px" strokeWidth={2} fill="currentColor" />
                 </span>
               </span>
@@ -215,10 +215,10 @@ export function ProductGallery({
         <DialogContent
           className={
             'left-0 top-0 h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 rounded-none border-none bg-inverse p-0 shadow-none ' +
-            'sm:left-1/2 sm:top-1/2 sm:h-auto sm:w-[calc(100%-1.5rem)] sm:max-w-4xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-xl sm:bg-card/95 sm:p-1.5 sm:shadow-xl'
+            'sm:left-1/2 sm:top-1/2 sm:h-auto sm:w-[calc(100%-1.5rem)] sm:max-w-4xl sm:-translate-x-1/2 sm:-translate-y-1/2 sm:rounded-surface sm:bg-card/95 sm:p-1.5 sm:shadow-xl'
           }
         >
-          <div className="relative size-full overflow-hidden sm:aspect-square sm:h-auto sm:rounded-xl">
+          <div className="relative size-full overflow-hidden sm:aspect-square sm:h-auto sm:rounded-surface">
             <ZoomableImage
               images={images}
               active={active}
@@ -237,7 +237,7 @@ export function ProductGallery({
                   type="button"
                   onClick={() => go(-1)}
                   aria-label="Попереднє фото"
-                  className="absolute left-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-inverse/55 text-inverse-foreground backdrop-blur-sm transition hover:bg-inverse/70 active:bg-inverse/80"
+                  className="absolute left-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-control bg-inverse/55 text-inverse-foreground backdrop-blur-sm transition hover:bg-inverse/70 active:bg-inverse/80"
                 >
                   <ChevronLeft className="size-5" strokeWidth={1.7} />
                 </button>
@@ -245,11 +245,11 @@ export function ProductGallery({
                   type="button"
                   onClick={() => go(1)}
                   aria-label="Наступне фото"
-                  className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-inverse/55 text-inverse-foreground backdrop-blur-sm transition hover:bg-inverse/70 active:bg-inverse/80"
+                  className="absolute right-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-control bg-inverse/55 text-inverse-foreground backdrop-blur-sm transition hover:bg-inverse/70 active:bg-inverse/80"
                 >
                   <ChevronRight className="size-5" strokeWidth={1.7} />
                 </button>
-                <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-full bg-inverse/60 px-3 py-1 text-xs tracking-wide text-inverse-foreground backdrop-blur-sm">
+                <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 rounded-control bg-inverse/60 px-3 py-1 text-xs tracking-wide text-inverse-foreground backdrop-blur-sm">
                   {active + 1} / {images.length}
                 </div>
               </>

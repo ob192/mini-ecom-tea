@@ -1,6 +1,7 @@
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { CatalogGrid } from '@/components/CatalogGrid';
+import { SetsByPurpose } from '@/components/SetsByPurpose';
 import { ItemListJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import type { Category, CategorySlug, Product } from '@/lib/types';
 import { descriptionParagraphs, siteUrl } from '@/lib/format';
@@ -52,6 +53,17 @@ export function CatalogPage({
       <main id="main">
         <h1 className="mx-auto max-w-6xl px-4 pt-4 text-2xl text-foreground sm:px-6 lg:px-8">{h1}</h1>
         <CatalogGrid products={products} categories={categories} activeCat={activeCat} />
+
+        {/* The set page also groups sets and teaware by purpose (lib/sets.ts):
+            the two set products, plus groups of separate products that belong
+            together, priced as the plain sum. */}
+        {activeCat === 'set' ? (
+          <SetsByPurpose
+            title="Під різні цілі"
+            id="set-purposes"
+            className="mx-auto w-full max-w-6xl px-4 pb-10 pt-4 sm:px-6 lg:px-8"
+          />
+        ) : null}
 
         {/*
           Below the grid, not above it. At 375px the puer introduction alone

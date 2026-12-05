@@ -397,7 +397,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
             <ul key={i} className="m-0 mt-2.5 pl-0 list-none flex flex-col gap-2">
               {block.list.map((item) => (
                 <li key={item} className="flex gap-2.5 items-start">
-                  <span className="mt-2 size-1.5 shrink-0 rounded-full bg-primary" aria-hidden />
+                  <span className="mt-2 size-1.5 shrink-0 rounded-control bg-primary" aria-hidden />
                   <span className="text-muted-foreground text-base leading-relaxed">{item}</span>
                 </li>
               ))}
@@ -432,7 +432,7 @@ export default function PrivacyPage() {
           яких є продавець.
         </p>
 
-        <nav aria-label="Зміст" className="rounded-xl bg-card p-4 mb-7">
+        <nav aria-label="Зміст" className="rounded-surface bg-card p-4 mb-7">
           <div className="font-semibold text-base text-foreground mb-2">Зміст</div>
           <ol className="m-0 pl-0 list-none flex flex-col gap-1.5">
             {sections.map((s, i) => (

@@ -33,7 +33,7 @@ export const WeightChip = React.forwardRef<HTMLButtonElement, WeightChipProps>(
       type="button"
       aria-pressed={selected}
       className={cn(
-        'inline-flex items-center justify-center gap-1.5 rounded-md border transition-colors',
+        'inline-flex items-center justify-center gap-1.5 rounded-control border transition-colors',
         'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background',
         'disabled:pointer-events-none disabled:opacity-50',
         /* The compact chip is still the tier selector, so it is still pressed with

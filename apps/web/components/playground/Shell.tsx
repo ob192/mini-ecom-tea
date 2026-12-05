@@ -54,7 +54,7 @@ export function PgBlock({
 
 export function PgCode({ children }: { children: React.ReactNode }) {
   return (
-    <code className="rounded-sm bg-card px-1.5 py-0.5 font-mono text-xs text-foreground">
+    <code className="rounded-control bg-card px-1.5 py-0.5 font-mono text-xs text-foreground">
       {children}
     </code>
   );

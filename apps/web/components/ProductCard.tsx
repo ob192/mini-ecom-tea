@@ -12,6 +12,7 @@ import { trackAddToCart, trackSelectItem } from '@/lib/analytics';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { WeightChip } from '@/components/ui/weight-chip';
+import { cellClass } from '@/components/ui/cell-grid';
 import { ProductImage } from './Logo';
 
 /*
@@ -71,22 +72,28 @@ export function ProductCard({
 
   return (
     /*
+      «Лінійка» (2026-12-05): the card is a cell, not a surface. It sits on the
+      page colour inside a grid whose 1px gaps over `bg-border` are the lines
+      between cards — see `CellGrid` in components/ui/cell-grid.tsx.
+      The photograph runs to the cell's edges and the text starts under a
+      hairline.
+
       `h-full` is what puts the price and the button of every card in a row on
       one line. The card is a flex column whose middle section is `flex-1` with
       the price on `mt-auto`, which only has slack to distribute if the card
-      itself fills its cell — and it does not by default: in `ProductRail` the
+      itself fills its cell — and it does not by default: in a flex row the
       flex scroller stretches the *wrapper* to the tallest card in the row while
       the `<article>` inside keeps its own content height. Measured at 1440 on
       the home rail before this: wrappers all 442px, articles 442 / 414 / 414 /
       410 / 414, and the buttons landing at three different heights. A card with
       four weight chips wraps the chip row onto a second line and simply grew.
     */
-    <article className="flex h-full flex-col gap-3 rounded-xl bg-card p-3">
+    <article className={`flex h-full flex-col ${cellClass}`}>
       <Link
         href={`/product/${product.slug}`}
         aria-label={product.title}
         onClick={handleSelect}
-        className="relative block overflow-hidden rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
+        className="relative block overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
       >
         <ProductImage
           src={product.image}
@@ -95,7 +102,7 @@ export function ProductCard({
              text, and title + subtitle ran past 80 characters on half the
              teaware. The subtitle is one tap away on the product page. */
           alt={product.title}
-          ratio="6 / 5"
+          ratio="1 / 1"
           priority={priority}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 300px"
         />
@@ -106,7 +113,7 @@ export function ProductCard({
         ) : null}
       </Link>
 
-      <div className="flex flex-1 flex-col gap-1.5 px-1">
+      <div className="flex flex-1 flex-col gap-1.5 border-t border-border p-3">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
           {categoryLabel(product.category)}
         </p>
@@ -157,7 +164,7 @@ export function ProductCard({
                 ) : (
                   /* One tier is not a choice; drawing it as a control invites a
                      press that can never do anything. */
-                  <span className="inline-flex h-7 items-center rounded-md border border-border px-2 text-xs text-muted-foreground">
+                  <span className="inline-flex h-7 items-center rounded-control border border-border px-2 text-xs text-muted-foreground">
                     {t.weight} {UNIT}
                   </span>
                 )}
@@ -188,6 +195,7 @@ export function ProductCard({
         user passes. The price line above already guards the same value; the
         button simply did not. With no weight to name, the name is the title.
       */}
+      <div className="px-3 pb-3">
       <Button
         className="w-full"
         onClick={handleAdd}
@@ -203,6 +211,7 @@ export function ProductCard({
         {added ? <Check /> : null}
         {added ? 'Додано' : product.inStock ? 'У кошик' : 'Немає в наявності'}
       </Button>
+      </div>
     </article>
   );
 }

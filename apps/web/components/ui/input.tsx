@@ -27,7 +27,7 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       ref={ref}
       type={type}
       className={cn(
-        'w-full min-w-0 rounded-md border border-input bg-background text-foreground',
+        'w-full min-w-0 rounded-control border border-input bg-background text-foreground',
         'transition-colors placeholder:text-muted-foreground',
         'hover:border-border-strong',
         'aria-[invalid=true]:border-error aria-[invalid=true]:bg-error-subtle',

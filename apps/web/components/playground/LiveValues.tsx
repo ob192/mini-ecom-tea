@@ -80,7 +80,7 @@ export function ColorPair({
     <div className={cn('flex min-w-52 flex-1 flex-col gap-1.5', className)}>
       <div
         ref={ref}
-        className={cn('flex h-20 items-center justify-center rounded-xl px-3', surface, foreground)}
+        className={cn('flex h-20 items-center justify-center rounded-surface px-3', surface, foreground)}
       >
         <span ref={textRef} className="text-base">
           {sample}
@@ -127,7 +127,7 @@ export function NonTextSwatch({
 
   return (
     <div className="flex min-w-44 flex-1 flex-col gap-1.5">
-      <div ref={bgRef} className={cn('flex h-20 items-center rounded-xl px-4', surface)}>
+      <div ref={bgRef} className={cn('flex h-20 items-center rounded-surface px-4', surface)}>
         <div ref={barRef} className={cn('h-2 w-full rounded-full', token)} />
       </div>
       <div className="flex items-baseline justify-between gap-2">

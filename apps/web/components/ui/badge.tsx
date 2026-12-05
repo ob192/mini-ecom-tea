@@ -9,7 +9,7 @@ import { cn } from '@/lib/utils';
   fill (C7), and each one is readable text rather than a colour alone (C11).
 */
 const badgeVariants = cva(
-  'inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 text-xs font-medium [&_svg]:size-3.5',
+  'inline-flex max-w-full items-center gap-1.5 whitespace-nowrap rounded-control px-2.5 text-xs font-medium [&_svg]:size-3.5',
   {
     variants: {
       variant: {

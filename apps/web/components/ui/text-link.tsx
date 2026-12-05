@@ -20,7 +20,7 @@ import { cn } from '@/lib/utils';
 type Glyph = 'plus' | 'none';
 
 const base = [
-  'inline-flex min-h-11 items-center gap-1.5 rounded-md text-sm font-medium text-foreground',
+  'inline-flex min-h-11 items-center gap-1.5 rounded-control text-sm font-medium text-foreground',
   'underline decoration-border-strong decoration-1 underline-offset-4 transition-colors',
   'hover:text-primary-subtle-foreground hover:decoration-primary-subtle-foreground',
   'active:text-primary-subtle-foreground active:decoration-primary-subtle-foreground',

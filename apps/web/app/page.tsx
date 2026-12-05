@@ -4,7 +4,9 @@ import { Footer } from '@/components/Footer';
 import { Hero } from '@/components/Hero';
 import { ProductRail } from '@/components/ProductRail';
 import { DiscoverBanner } from '@/components/DiscoverBanner';
-import { StarterSetOffer } from '@/components/StarterSetOffer';
+import { StartFork } from '@/components/StartFork';
+import { CategoryCells } from '@/components/CategoryCells';
+import { SetsByPurpose } from '@/components/SetsByPurpose';
 import { ArticleCard } from '@/components/ArticleCard';
 import { JoinFamily } from '@/components/JoinFamily';
 import { SectionHeading } from '@/components/ui/section-heading';
@@ -20,23 +22,26 @@ export const metadata: Metadata = {
 };
 
 /*
-  Home, section for section:
+  Home, section for section («Лінійка», 2026-12-05):
 
-    Header · Hero · Оберіть свій чай · Стартовий набір · Discover · Журнал ·
-    Join Family · Footer
+    Header · Hero · З чого почнете? · Категорії · Оберіть свій чай ·
+    Набори під різні цілі · Discover · Журнал · Join Family · Footer
 
-  The hero leads with the starter set and the offer band repeats it further
-  down, after the rail: the hero sells it to someone who has just arrived, the
-  band to someone who has scrolled past a row of single teas and is still
-  deciding. The band is the one that names all seven teas with their tasting
-  notes.
+  The order follows a structure that works for other tea shops: the offer, a
+  one-question fork (new to leaf tea, or already knows), the categories with
+  their counts, a block of teas, then the sets grouped by purpose. Everything
+  sits on one hairline grid (components/ui/cell-grid.tsx).
+
+  The starter-set band that used to follow the rail is gone: the hero offers the
+  set, the fork sends newcomers to it, and the sets section lists it again with
+  what is inside. A fourth mention was one too many on a phone.
 
   Note what is NOT here: the filterable catalogue. The home page shows one
   curated row and hands off with «Усі товари →», so the full grid lives at
   /catalog, and the ItemList structured data went with it.
 
-  The rail is deliberately fed more products than fit — the design draws four,
-  and the arrows need somewhere to scroll to.
+  The block shows eight teas: four rows of two on a phone, two rows of four
+  from `lg`.
 */
 
 /*
@@ -52,11 +57,20 @@ export const metadata: Metadata = {
   Products with no photograph are skipped: the card is mostly its image, and a
   placeholder gradient in the first thing below the hero looks broken.
 */
-const CATEGORY_RANK = new Map(categories.map((c, i) => [c.slug, i]));
-
-const featured = products
-  .filter((p) => p.inStock && p.image && ADVERTISED_CATEGORIES.has(p.category))
-  .sort((a, b) => (CATEGORY_RANK.get(a.category) ?? 99) - (CATEGORY_RANK.get(b.category) ?? 99))
+/*
+  Round-robin across the tea categories, in CATEGORY_ORDER: one of each, then a
+  second of each, up to eight. Sorting by category alone filled all eight cells
+  with puer cakes, since puer is the largest category and comes first — which
+  read as a puer shop as soon as the block became a grid you see all at once.
+*/
+const teas = products.filter((p) => p.inStock && p.image && ADVERTISED_CATEGORIES.has(p.category));
+const byCategory = categories
+  .map((c) => teas.filter((p) => p.category === c.slug))
+  .filter((list) => list.length > 0);
+const featured = Array.from({ length: Math.max(...byCategory.map((l) => l.length)) }, (_, i) =>
+  byCategory.map((l) => l[i]).filter(Boolean),
+)
+  .flat()
   .slice(0, 8);
 
 export default function HomePage() {
@@ -69,6 +83,10 @@ export default function HomePage() {
       <main id="main" className="flex-1 [&>*]:w-full">
         <Hero />
 
+        <StartFork />
+
+        <CategoryCells />
+
         <ProductRail
           title="Оберіть свій чай"
           products={featured}
@@ -77,7 +95,7 @@ export default function HomePage() {
           listName="Головна · Оберіть свій чай"
         />
 
-        <StarterSetOffer />
+        <SetsByPurpose className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 md:pb-20 lg:px-8" />
 
         <DiscoverBanner />
 

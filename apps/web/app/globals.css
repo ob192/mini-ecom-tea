@@ -125,7 +125,16 @@
 	   viewport lifting off the content under it (the mobile buy bar). */
 	--shadow-up: 0 -6px 18px rgb(28 26 22 / 0.07);
 
-	/* Radii, spacing and breakpoints are Tailwind's own, unchanged. */
+	/* Radii. Square, on purpose («Лінійка», the owner's choice from
+	   /playground/strict-grid on 2026-12-05). `initial` drops Tailwind's whole
+	   scale, so a leftover `rounded-md` or `rounded-xl` compiles to nothing and
+	   the design-system audit reports it, instead of quietly rounding a corner.
+	   Components use the two roles below; `rounded-full` (a static utility)
+	   survives only for a radio's disc, which is a circle by convention. */
+	--radius-*: initial;
+	--radius-square: 0px;
+
+	/* Spacing and breakpoints are Tailwind's own, unchanged. */
 }
 
 /* ── 2. SEMANTIC ──────────────────────────────────────────────────────────── */
@@ -135,6 +144,11 @@
  * in DESIGN.md and on /playground.
  */
 :root {
+	/* Shape. Both square today; kept as two roles so controls and surfaces can
+	   move apart again without touching a component. */
+	--control-radius: var(--radius-square); /* buttons, fields, chips, the stepper */
+	--surface-radius: var(--radius-square); /* cards, images, dialogs, the sticky bar */
+
 	--background: var(--color-neutral-25);
 	--foreground: var(--color-neutral-900); /* 16.9:1 */
 	--card: var(--color-neutral-100);
@@ -280,6 +294,9 @@
 /* Turns the roles into utilities. `@theme inline` keeps the var() reference, so
    the utility reads the variable at the element, where `.dark` can change it. */
 @theme inline {
+	--radius-control: var(--control-radius);
+	--radius-surface: var(--surface-radius);
+
 	--color-background: var(--background);
 	--color-foreground: var(--foreground);
 	--color-card: var(--card);
@@ -476,7 +493,7 @@
 		bottom: calc(0.75rem + var(--cookie-notice-h, 0px));
 		z-index: 40;
 		margin-inline: -0.25rem;
-		border-radius: var(--radius-xl);
+		border-radius: var(--surface-radius);
 		background-color: var(--card);
 		box-shadow:
 			var(--shadow-up),

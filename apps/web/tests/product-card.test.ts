@@ -98,7 +98,7 @@ describe('what the card can show', () => {
 */
 describe('cards fill their cell', () => {
   it('the article is h-full', () => {
-    expect(card).toMatch(/<article className="flex h-full flex-col/);
+    expect(card).toMatch(/<article className=\{?[`"]flex h-full flex-col/);
   });
 
   it('and still distributes the slack the way the layout expects', () => {

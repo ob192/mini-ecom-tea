@@ -52,7 +52,7 @@ Use the project's steps from DESIGN.md where they exist. Inside controls the gap
 
 **L8 · P1 — Depth follows DESIGN.md Elevation.** By default a surface is set apart by its colour or by a border, not both, and shadows stay on overlays. Controls are exempt: an input's or outline button's border is its affordance, not depth.
 
-**L9 · P2 — Radii nest.** An inner element's radius is smaller than its container's. When the padding between them is small (8px or less), make the curves concentric: inner = outer − padding (`rounded-2xl p-2` holds `rounded-md`). With generous padding any clearly smaller step reads right (`rounded-4xl p-6` holds `rounded-2xl`).
+**L9 · P2 — Radii nest.** An inner element's radius is smaller than its container's. When the padding between them is small (8px or less), make the curves concentric: inner = outer − padding (a 16px corner with 8px padding holds an 8px corner). With generous padding any clearly smaller step reads right (32px around 16px at 24px padding). In a square system (radius 0, as Jintea's DESIGN.md sets it) the rule is met by construction.
 
 ## Alignment
 

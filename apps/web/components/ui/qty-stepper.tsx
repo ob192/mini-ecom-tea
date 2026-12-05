@@ -46,7 +46,7 @@ export function QtyStepper({
       role="group"
       aria-label={label}
       className={cn(
-        'inline-flex items-center rounded-md border border-input bg-background',
+        'inline-flex items-center rounded-control border border-input bg-background',
         className,
       )}
     >
@@ -55,7 +55,7 @@ export function QtyStepper({
         onClick={onDec}
         disabled={value <= min}
         aria-label="Зменшити кількість"
-        className={cn(btn, 'rounded-l-md')}
+        className={cn(btn, 'rounded-l-control')}
       >
         <Minus className={glyph} />
       </button>
@@ -70,7 +70,7 @@ export function QtyStepper({
         onClick={onInc}
         disabled={value >= max}
         aria-label="Збільшити кількість"
-        className={cn(btn, 'rounded-r-md')}
+        className={cn(btn, 'rounded-r-control')}
       >
         <Plus className={glyph} />
       </button>

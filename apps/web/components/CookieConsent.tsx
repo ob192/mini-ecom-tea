@@ -139,7 +139,7 @@ export function CookieConsent() {
         a row even on a phone, so it costs about 90px, and the sentence says the
         same thing in fewer words.
       */}
-      <div className="pointer-events-auto mx-auto flex w-full max-w-xl items-center gap-3 rounded-xl bg-popover p-3 text-popover-foreground shadow-xl sm:gap-4 sm:p-4">
+      <div className="pointer-events-auto mx-auto flex w-full max-w-xl items-center gap-3 rounded-surface bg-popover p-3 text-popover-foreground shadow-xl sm:gap-4 sm:p-4">
         <p className="min-w-0 flex-1 text-sm text-muted-foreground text-pretty">
           Ми використовуємо cookie, щоб сайт працював і щоб розуміти, які чаї вам цікаві.{' '}
           <Link
