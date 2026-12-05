@@ -16,7 +16,10 @@ Google fetches is the fixed one.
 
 **Meta is fully wired as of 2026-10-20** — pixel `1480203177363951`, GTM container
 version 10, and a server-side `Purchase`. Confirmed end to end against Meta's own stats;
-see "Meta pixel" below.
+see "Meta pixel" below. **Superseded on 2026-11-14:** the pixel is now dataset
+`1842523230500897` ("JINTEA"), in GTM container version 11 and in `META_PIXEL_ID`. The id
+in this section and in "Meta pixel" below is the record of the 2026-10 setup, not the
+current one.
 
 **The shop still has no real orders.** That has not changed since 2026-09-07 and is the
 only thing that matters. On 2026-10-20, a full day with the pixel live, Meta recorded
