@@ -84,6 +84,11 @@ This is the single source of truth for the catalog. `lib/products.ts` reads it a
 - `description` is **newline-separated**: one line per source paragraph or bullet (bullets start with `• `). Render it with `descriptionParagraphs()` from `lib/format.ts`; anything that needs one line (meta description, JSON-LD) uses `flattenDescription()`. `parse_docx.py` trims it to ~1100 characters on paragraph boundaries, so the copy never ends mid-thought.
 - Each product's images live under `public/<slug>/` (e.g. `public/green/longjing-cha/1.jpg`); `files: string[]` in the JSON lists filenames, and `lib/products.ts` resolves them to `/​<slug>/<file>` public paths.
 - The ingestion tooling (`tools/catalogue-ingest/parse_docx.py`, `reorg.sh`) turns supplier `.docx` product sheets + photos in `assets/supplier/` (untracked) into `public/products.json` entries and `public/<slug>/` image folders. It's not part of the running app. To add a product: drop the supplier folder in `assets/supplier/`, register it with `add <slug> <folder> <fallback title> [title override]` in `reorg.sh` (plus `sub <slug> <subtitle>` when the parsed subtitle is a bare section heading), run `bash tools/catalogue-ingest/reorg.sh`, then copy `assets/supplier/.new/*` into `apps/web/public/`. Regenerating rewrites the **whole** catalogue, so diff `assets/supplier/.new/products.json` against `apps/web/public/products.json` before copying.
+- **Five of the seven `set/*` products are not from the supplier.** `start-mini-7` and
+  `travel-mountains-3in1` came through the parser; the other five (`oolongs-light-to-dark`, `red-and-white`,
+  `shu-or-sheng`, `flower-cakes`, `gongfu-start`) were composed by hand on 2026-12-05 from
+  catalogue products, priced at the plain sum of their contents (`tests/sets.test.ts` pins it),
+  with stand-in collage photos. A regeneration does not know them: carry them over.
 - **`description` and `subtitle` are hand-written and no longer come from the parser.** Every description was rewritten to be short and factual — origin, cultivar, processing, tasting notes, materials — instead of the parser's long philosophical copy, which also arrived with commas stripped and "китійський" misspelled throughout. A full regeneration will hand back the original supplier prose and silently undo all 44. When regenerating, take the new products/images from `assets/supplier/.new/` but keep the existing `description` and `subtitle` for products that already have one.
 
 ## Routing
@@ -93,8 +98,9 @@ This is the single source of truth for the catalog. `lib/products.ts` reads it a
   `ProductRail` («Оберіть свій чай», a cell grid of eight teas), «Набори під різні цілі»
   (`SetsByPurpose`, data in `lib/sets.ts`), the discover banner, the journal teaser, the
   Instagram band. **It is not the catalogue** — it shows one curated block and links onward.
-  `SetsByPurpose` also renders on `/catalog/set`. A purpose is a real set product or a group
-  of separate products priced as their plain sum, never an invented bundle price.
+  On `/catalog/set` the same purposes order the grid and replace «Набори» as each set card's
+  eyebrow (`purposeOf`, `sortByPurpose`). A purpose is a real set product or a group of
+  separate products priced as their plain sum, never an invented bundle price.
 - `/catalog` — the full catalogue (`CatalogGrid`), statically generated, with the `ItemList`
   JSON-LD. It moved off `/` with the design.
 - `/catalog/[category]` — one static landing page per category, with its own title, H1,

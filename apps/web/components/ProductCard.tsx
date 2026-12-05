@@ -13,6 +13,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { WeightChip } from '@/components/ui/weight-chip';
 import { cellClass } from '@/components/ui/cell-grid';
+import { purposeOf } from '@/lib/sets';
 import { ProductImage } from './Logo';
 
 /*
@@ -115,7 +116,9 @@ export function ProductCard({
 
       <div className="flex flex-1 flex-col gap-1.5 border-t border-border p-3">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-          {categoryLabel(product.category)}
+          {/* A set says what it is for («Знайти свій улун»), not «Набори»:
+              that is how the set page presents sets by purpose (lib/sets.ts). */}
+          {purposeOf(product.slug)?.title ?? categoryLabel(product.category)}
         </p>
 
         {/*

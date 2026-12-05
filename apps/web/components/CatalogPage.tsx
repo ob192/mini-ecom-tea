@@ -1,7 +1,7 @@
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { CatalogGrid } from '@/components/CatalogGrid';
-import { SetsByPurpose } from '@/components/SetsByPurpose';
+import { sortByPurpose } from '@/lib/sets';
 import { ItemListJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import type { Category, CategorySlug, Product } from '@/lib/types';
 import { descriptionParagraphs, siteUrl } from '@/lib/format';
@@ -38,6 +38,10 @@ export function CatalogPage({
   path: string;
 }) {
   const SITE = siteUrl();
+  /* On the set page the sets read by purpose: newcomer first, each card's
+     eyebrow naming what it is for (lib/sets.ts). The ItemList takes the same
+     order, so structured data and page agree. */
+  const ordered = activeCat === 'set' ? sortByPurpose(products) : products;
   const crumbs = [
     { name: 'Головна', path: '/' },
     { name: 'Каталог', path: '/catalog' },
@@ -46,24 +50,13 @@ export function CatalogPage({
 
   return (
     <>
-      <ItemListJsonLd products={products} siteUrl={SITE} name={name} />
+      <ItemListJsonLd products={ordered} siteUrl={SITE} name={name} />
       <BreadcrumbJsonLd siteUrl={SITE} items={crumbs} />
       <Header title={name} back backHref={activeCat === 'all' ? '/' : '/catalog'} />
 
       <main id="main">
         <h1 className="mx-auto max-w-6xl px-4 pt-4 text-2xl text-foreground sm:px-6 lg:px-8">{h1}</h1>
-        <CatalogGrid products={products} categories={categories} activeCat={activeCat} />
-
-        {/* The set page also groups sets and teaware by purpose (lib/sets.ts):
-            the two set products, plus groups of separate products that belong
-            together, priced as the plain sum. */}
-        {activeCat === 'set' ? (
-          <SetsByPurpose
-            title="Під різні цілі"
-            id="set-purposes"
-            className="mx-auto w-full max-w-6xl px-4 pb-10 pt-4 sm:px-6 lg:px-8"
-          />
-        ) : null}
+        <CatalogGrid products={ordered} categories={categories} activeCat={activeCat} />
 
         {/*
           Below the grid, not above it. At 375px the puer introduction alone
