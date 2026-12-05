@@ -1,27 +1,25 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { Check, Truck } from 'lucide-react';
+import { Truck } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
-import { Eyebrow } from '@/components/ui/eyebrow';
+import { CellGrid, Cell } from '@/components/ui/cell-grid';
 import { getProduct } from '@/lib/products';
 import { uah } from '@/lib/format';
 import { FREE_DELIVERY_THRESHOLD } from '@/lib/shipping';
 import { HeroVideo } from './HeroVideo';
 
 /*
-  Hero — the home page's first screen, leading with the starter set
-  («Розділена смуга», the owner's choice from /playground/hero on 2026-11-10).
+  Hero — the home page's first screen, leading with the starter set.
 
-  The offer is a block rather than a sentence: the seven teas by name, the price
-  beside the button. On a phone the film is a strip above it, so the price and
-  the action are both on the first screen — which is the whole point, given the
-  site took no mobile orders at all over the 90 days to 2026-09-07.
+  «Лінійка» (the owner's choice from /playground/strict-grid on 2026-12-05):
+  two cells of the hairline grid, the film and the offer. The H1 names the shop
+  rather than the set — the title and the H1 now say the same thing (the SEO
+  pass flagged the mismatch) — and the set is the offer right under it.
 
-  It is a **dark block**: `dark` on the section switches every semantic token
-  inside it, so the copy is `text-foreground`, the lead `text-muted-foreground`
-  and the seam gradient `bg-background` at an opacity. Never
-  `text-primary-foreground` for "white" — the brand's partner is ink.
+  On a phone the film is a short strip above the offer, so the price and the
+  action are both on the first screen — the whole point, given the site took no
+  mobile orders at all over the 90 days to 2026-09-07.
 
   The still is the video's own first frame, with the looping clip
   (components/HeroVideo.tsx) fading in over it once it plays. Two reasons for
@@ -54,17 +52,6 @@ const HERO_ALT =
 
 const STARTER_SLUG = 'set/start-mini-7';
 
-/** The seven teas, from the set's own catalogue entry. */
-const SEVEN = [
-  'Габа Наполеон',
-  'Шу пуер Цзінмай Цяому 2016',
-  'Зелений Лунцзин, весна 2025',
-  'Червоний Дянь Хун',
-  'Білий Шоу Мей',
-  'Улун Те Гуань Інь',
-  'Улун Да Хун Пао Жоу Гуй',
-];
-
 export function Hero() {
   const starter = getProduct(STARTER_SLUG);
   const price = starter?.price ?? 570;
@@ -72,62 +59,37 @@ export function Hero() {
   const shipsFree = price >= FREE_DELIVERY_THRESHOLD;
 
   return (
-    <section className="dark bg-background text-foreground">
-      {/*
-        Full width, not a container-width grid: with the grid capped at the
-        container the film stopped short of the screen edge while the band ran
-        past it. The band bleeds, the film bleeds, and the copy is brought back
-        onto the container's left edge by the half-container cap on its column.
-      */}
-      <div className="grid w-full items-stretch lg:grid-cols-2">
-        {/* Order matters on phones: a strip of film, then the offer. */}
-        <div className="relative order-1 min-h-55 overflow-hidden sm:min-h-70 md:min-h-80 lg:order-2 lg:min-h-150">
-          <Image src={HERO_IMAGE} alt={HERO_ALT} fill priority sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+    <section className="mx-auto w-full max-w-6xl px-4 pt-4 sm:px-6 lg:px-8 lg:pt-6">
+      <CellGrid className="lg:grid-cols-12">
+        {/* On phones a strip of film first, then the offer; side by side from `lg`. */}
+        <Cell className="relative aspect-2/1 overflow-hidden sm:aspect-video lg:order-2 lg:col-span-7 lg:aspect-auto lg:min-h-120">
+          <Image src={HERO_IMAGE} alt={HERO_ALT} fill priority sizes="(min-width: 1024px) 60vw, 100vw" className="object-cover" />
           <HeroVideo />
-          {/* The seam between the film and the block, so the edge is not a hard cut. */}
-          <div className="absolute inset-0 bg-gradient-to-t from-background/70 to-transparent lg:bg-gradient-to-r" />
-        </div>
+        </Cell>
 
-        <div className="order-2 flex lg:order-1 lg:justify-end">
-          {/* Below `lg` this is the ordinary container; from `lg` it is half of
-              it, pushed right so its left edge lands on the container's. */}
-          <div className="mx-auto flex w-full max-w-6xl flex-col justify-center gap-5 px-4 py-10 sm:px-6 lg:mx-0 lg:max-w-144 lg:py-20 lg:pr-12 lg:pl-8">
-            <Eyebrow className="text-muted-foreground">З чого почати</Eyebrow>
+        <Cell className="flex flex-col gap-4 p-5 sm:p-8 lg:col-span-5">
+          <h1 className="text-2xl font-semibold text-balance sm:text-4xl">
+            Листовий чай із сіл Юньнані й Тайваню
+          </h1>
 
-            <h1 className="text-3xl font-semibold text-balance sm:text-4xl">
-              Набір «Старт МІНІ»
-            </h1>
+          <p className="max-w-prose text-base text-muted-foreground text-pretty">
+            Почніть із набору «Старт МІНІ»: сім сортів по 10 г, з кожного дві повні церемонії.
+          </p>
 
-            <p className="max-w-prose text-base text-muted-foreground text-pretty">
-              Сім сортів по 10 г, разом 70 г. З кожного виходить дві повні церемонії на 100–120 мл.
-            </p>
-
-            <ul className="flex list-none flex-wrap gap-x-4 gap-y-1.5">
-              {SEVEN.map((tea) => (
-                <li key={tea} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-                  {/* Inside the dark block, so amber is 6.6:1 here. It is 2.8:1
-                      on the light page — see DESIGN.md. */}
-                  <Check className="size-3.5 text-primary" />
-                  {tea}
-                </li>
-              ))}
-            </ul>
-
-            <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-5">
-              <span className="text-3xl font-semibold tabular-nums">{uah(price)}</span>
-              <Button asChild size="lg">
-                <Link href={href}>Замовити набір</Link>
-              </Button>
-              {shipsFree ? (
-                <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                  <Truck className="size-4" />
-                  Доставка безкоштовна
-                </span>
-              ) : null}
-            </div>
+          <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 border-t border-border pt-4">
+            <span className="text-2xl font-semibold tabular-nums sm:text-3xl">{uah(price)}</span>
+            <Button asChild size="lg">
+              <Link href={href}>Замовити набір</Link>
+            </Button>
+            {shipsFree ? (
+              <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+                <Truck className="size-4" />
+                Доставка безкоштовна
+              </span>
+            ) : null}
           </div>
-        </div>
-      </div>
+        </Cell>
+      </CellGrid>
     </section>
   );
 }

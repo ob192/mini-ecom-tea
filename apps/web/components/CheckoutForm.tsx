@@ -49,11 +49,11 @@ function Step({
   children: React.ReactNode;
 }) {
   return (
-    <section className="flex flex-col gap-4 rounded-xl bg-card p-5 sm:p-6">
+    <section className="flex flex-col gap-4 rounded-surface bg-card p-5 sm:p-6">
       <h2 className="flex items-center gap-3 text-lg font-medium">
         <span
           aria-hidden
-          className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-sm font-semibold text-primary-foreground tabular-nums"
+          className="grid size-7 shrink-0 place-items-center rounded-control bg-primary text-sm font-semibold text-primary-foreground tabular-nums"
         >
           {n}
         </span>

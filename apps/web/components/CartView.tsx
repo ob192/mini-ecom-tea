@@ -31,7 +31,7 @@ function CartRow({
 
   return (
     <div className="flex gap-3 py-3.5 items-start">
-      <Link href={`/product/${p.slug}`} className="w-16 shrink-0 rounded-xl overflow-hidden">
+      <Link href={`/product/${p.slug}`} className="w-16 shrink-0 rounded-surface overflow-hidden">
         <ProductImage src={p.image} category={p.category} alt={p.title} ratio="1 / 1" tag="" />
       </Link>
       <div className="flex-1 min-w-0">
@@ -112,7 +112,7 @@ export function CartView() {
         <Header title="Кошик" back backHref="/catalog" />
         <main id="main" className="flex flex-1 flex-col [&>*]:w-full">
           <div className="flex flex-1 flex-col items-center justify-center gap-1.5 px-6 py-24 text-center">
-            <div className="size-20 rounded-full bg-card flex items-center justify-center text-muted-foreground mb-2">
+            <div className="size-20 rounded-control bg-card flex items-center justify-center text-muted-foreground mb-2">
               <ShoppingBag className="size-9" />
             </div>
             <h1 className="text-2xl text-foreground">Кошик порожній</h1>

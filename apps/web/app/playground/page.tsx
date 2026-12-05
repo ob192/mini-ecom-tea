@@ -62,7 +62,7 @@ export default function PlaygroundReference() {
             <Link
               key={id}
               href={`#${id}`}
-              className="inline-flex min-h-11 items-center rounded-full border border-border px-3.5 text-sm text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
+              className="inline-flex min-h-11 items-center rounded-control border border-border px-3.5 text-sm text-muted-foreground transition-colors hover:border-border-strong hover:text-foreground"
             >
               {label}
             </Link>
@@ -185,7 +185,7 @@ export default function PlaygroundReference() {
             </>
           }
         >
-          <div className="dark w-full rounded-xl bg-background p-6 text-foreground">
+          <div className="dark w-full rounded-surface bg-background p-6 text-foreground">
             <div className="flex flex-wrap items-stretch gap-4">
               <ColorPair
                 surface="bg-background"
@@ -280,18 +280,19 @@ export default function PlaygroundReference() {
       </PgSection>
 
       {/* ── 4. Radius ─────────────────────────────────────────────────────── */}
-      <PgSection id="radius" title="Радіуси" lead="Шкала Tailwind без змін.">
+      <PgSection
+        id="radius"
+        title="Радіуси"
+        lead="«Лінійка»: усе квадратне. Дві ролі, щоб керування й поверхні можна було розвести, не чіпаючи компонентів; шкала Tailwind вимкнена."
+      >
         <div className="flex flex-wrap gap-5">
           {[
-            ['rounded-sm', '4px', 'дрібні чипи'],
-            ['rounded-md', '6px', 'кнопки, поля, чипи, лічильник'],
-            ['rounded-lg', '8px', '—'],
-            ['rounded-xl', '12px', 'картки, зображення, діалоги'],
-            ['rounded-2xl', '16px', '—'],
-            ['rounded-full', '∞', 'бейджі, круглі кнопки'],
+            ['rounded-control', '0', 'кнопки, поля, чипи, лічильник, бейджі'],
+            ['rounded-surface', '0', 'картки, зображення, діалоги, нижня панель'],
+            ['rounded-full', '∞', 'лише диск радіокнопки'],
           ].map(([cls, px, use]) => (
-            <div key={cls} className="flex w-32 flex-col gap-2">
-              <div className={`h-20 bg-card ${cls}`} />
+            <div key={cls} className="flex w-40 flex-col gap-2">
+              <div className={`h-20 border border-border bg-card ${cls}`} />
               <span className="font-mono text-xs text-muted-foreground">{cls}</span>
               <span className="text-xs text-muted-foreground">
                 {px} · {use}
@@ -309,21 +310,21 @@ export default function PlaygroundReference() {
       >
         <div className="flex flex-wrap gap-5">
           <div className="flex min-w-56 flex-1 flex-col gap-2">
-            <div className="rounded-xl bg-subtle p-4">
-              <div className="rounded-xl bg-card p-4 text-sm">background → subtle → card</div>
+            <div className="rounded-surface bg-subtle p-4">
+              <div className="rounded-surface bg-card p-4 text-sm">background → subtle → card</div>
             </div>
             <span className="font-mono text-xs text-muted-foreground">крок поверхні</span>
           </div>
           <div className="flex min-w-56 flex-1 flex-col gap-2">
-            <div className="rounded-xl border border-border p-4 text-sm">border</div>
+            <div className="rounded-surface border border-border p-4 text-sm">border</div>
             <span className="font-mono text-xs text-muted-foreground">волосяна лінія</span>
           </div>
           <div className="flex min-w-56 flex-1 flex-col gap-2">
-            <div className="rounded-xl bg-popover p-4 text-sm shadow-xl">shadow-xl</div>
+            <div className="rounded-surface bg-popover p-4 text-sm shadow-xl">shadow-xl</div>
             <span className="font-mono text-xs text-muted-foreground">оверлей</span>
           </div>
           <div className="flex min-w-56 flex-1 flex-col gap-2">
-            <div className="rounded-xl bg-card p-4 text-sm shadow-up">shadow-up</div>
+            <div className="rounded-surface bg-card p-4 text-sm shadow-up">shadow-up</div>
             <span className="font-mono text-xs text-muted-foreground">нижня панель покупки</span>
           </div>
         </div>
@@ -409,7 +410,7 @@ export default function PlaygroundReference() {
           <Button size="icon" variant="outline" aria-label="Кошик">
             <ShoppingBag />
           </Button>
-          <Button size="icon-sm" variant="outline" className="rounded-full" aria-label="Наступні товари">
+          <Button size="icon-sm" variant="outline" className="rounded-control" aria-label="Наступні товари">
             <ShoppingBag />
           </Button>
           <TextLink href="/catalog">Усі товари</TextLink>
@@ -470,7 +471,7 @@ export default function PlaygroundReference() {
             Завантаження
           </span>
           <div className="flex gap-4">
-            <Skeleton className="aspect-square w-32 rounded-xl" />
+            <Skeleton className="aspect-square w-32 rounded-surface" />
             <div className="flex flex-1 flex-col gap-2 py-1">
               <Skeleton className="h-4 w-2/3" />
               <Skeleton className="h-4 w-1/3" />
@@ -546,11 +547,11 @@ export default function PlaygroundReference() {
         </DoDont>
 
         <DoDont ok title="Картка на кроці поверхні" note="Колір або рамка — щось одне.">
-          <div className="rounded-xl bg-card p-4 text-sm">Шу пуер Цзінмай Цяому</div>
+          <div className="rounded-surface bg-card p-4 text-sm">Шу пуер Цзінмай Цяому</div>
         </DoDont>
         <DoDont title="Картка в картці" note="Два обрамлення одне в одному читаються як помилка.">
-          <div className="rounded-xl bg-card p-4">
-            <div className="rounded-xl border border-border bg-card p-4 text-sm">
+          <div className="rounded-surface bg-card p-4">
+            <div className="rounded-surface border border-border bg-card p-4 text-sm">
               Шу пуер Цзінмай Цяому
             </div>
           </div>
@@ -628,7 +629,7 @@ function DoDont({
       >
         {ok ? 'Можна' : 'Не можна'} — {title}
       </p>
-      <div className="rounded-xl border border-border p-5">{children}</div>
+      <div className="rounded-surface border border-border p-5">{children}</div>
       <p className="text-sm text-muted-foreground text-pretty">{note}</p>
     </div>
   );

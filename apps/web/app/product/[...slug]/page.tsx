@@ -5,6 +5,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { ProductGallery } from '@/components/ProductGallery';
 import { ProductBuy } from '@/components/ProductBuy';
+import { CellGrid, Cell } from '@/components/ui/cell-grid';
 import { ProductCard } from '@/components/ProductCard';
 import { ProductJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd';
 import { Accordion } from '@/components/ui/accordion';
@@ -120,23 +121,23 @@ export default async function ProductPage({ params }: Params) {
       <Header back backHref={categoryHref(product.category)} />
       <main id="main" className="flex-1 [&>*]:w-full">
         <article className="mx-auto max-w-6xl px-4 sm:px-6 pb-16 lg:px-8">
-          <div className="lg:grid lg:grid-cols-2 lg:items-start lg:gap-16">
-            <div className="lg:sticky lg:top-24">
+          {/* «Лінійка»: the photograph and the buying column are two cells of
+              one hairline grid, side by side from `lg`. */}
+          <CellGrid className="mt-2 lg:grid-cols-2">
+            <Cell className="lg:self-stretch">
+            <div className="lg:sticky lg:top-14">
               <ProductGallery
                 images={product.images}
                 category={product.category}
                 alt={`${product.title} — ${product.subtitle}`}
                 video={product.video}
                 ratio="1 / 1"
-                /* 12px, the radius DESIGN.md gives cards and images. The 6px
-                   here was the old near-square scale, which went with the
-                   Pencil export — on the new scale 6px is a control. */
-                radius={12}
                 sizes="(max-width: 1024px) 100vw, 560px"
               />
             </div>
+            </Cell>
 
-            <div className="pt-8 lg:min-w-0 lg:pt-0">
+            <Cell className="p-4 sm:p-6 lg:min-w-0 lg:p-8">
               <Eyebrow>
                 {categoryLabel(product.category)}
                 {product.subtitle ? ` · ${product.subtitle}` : ''}
@@ -170,8 +171,8 @@ export default async function ProductPage({ params }: Params) {
                   </TextLink>
                 ) : null}
               </ProductBuy>
-            </div>
-          </div>
+            </Cell>
+          </CellGrid>
 
           <div className="mt-16 flex flex-col gap-12 border-t border-border pt-10">
             <Accordion id="opys" title="Опис">
@@ -207,7 +208,7 @@ export default async function ProductPage({ params }: Params) {
               >
                 Вам також сподобається
               </SectionHeading>
-              <div className="mt-6 grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-3 lg:gap-x-6">
+              <CellGrid className="mt-5 grid-cols-2 lg:grid-cols-3">
                 {related.map((p, i) => (
                   <ProductCard
                     key={p.slug}
@@ -217,7 +218,7 @@ export default async function ProductPage({ params }: Params) {
                     index={i}
                   />
                 ))}
-              </div>
+              </CellGrid>
             </section>
           ) : null}
         </article>

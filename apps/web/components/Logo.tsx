@@ -97,7 +97,7 @@ export function ProductImage({
       </div>
       {tag ? (
         <span
-          className="relative z-10 m-2 rounded-sm px-2 py-1 text-xs tracking-wide"
+          className="relative z-10 m-2 rounded-control px-2 py-1 text-xs tracking-wide"
           style={{ color: 'rgba(255,255,255,0.82)', background: 'rgba(0,0,0,0.18)' }}
         >
           {tag}

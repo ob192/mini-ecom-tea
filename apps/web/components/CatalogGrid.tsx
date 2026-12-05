@@ -7,6 +7,7 @@ import { plural } from '@/lib/format';
 import { categoryHref, categoryLabel } from '@/lib/products';
 import { trackSelectCategory, trackViewItemList } from '@/lib/analytics';
 import { ProductCard } from './ProductCard';
+import { CellGrid } from '@/components/ui/cell-grid';
 import { Truck } from 'lucide-react';
 import { SectionHeading } from '@/components/ui/section-heading';
 
@@ -14,9 +15,9 @@ import { SectionHeading } from '@/components/ui/section-heading';
   CatalogGrid — the `Explore` section of the home screens in jintea.pen.
 
   A section heading per category with the count beside it, then a 2-up (mobile)
-  / 4-up (desktop) grid of product cards at the design's 24px gutter. The
-  filter row is the design's chip shape: 4px radius, card fill, hairline,
-  inverting to green when selected.
+  / 4-up (desktop) cell grid of product cards, divided by hairlines rather
+  than gutters («Лінійка», 2026-12-05). The filter row is square chips on the
+  card fill; the selected one takes the brand fill with an ink outline.
 
   NOTE: the free-delivery line states the threshold in prose. It has to be
   edited by hand when FREE_DELIVERY_THRESHOLD changes in lib/shipping.ts —
@@ -26,7 +27,7 @@ import { SectionHeading } from '@/components/ui/section-heading';
 function FreeDeliveryBar() {
   return (
     <div className="mx-auto max-w-6xl px-4 pt-6 sm:px-6 lg:px-8">
-      <p className="m-0 inline-flex items-center gap-2.5 rounded-md bg-secondary px-3.5 py-2 text-sm text-foreground border border-border">
+      <p className="m-0 inline-flex items-center gap-2.5 border border-border px-3.5 py-2 text-sm text-foreground">
         <span className="flex shrink-0 text-muted-foreground" aria-hidden>
           <Truck className="size-4" />
         </span>
@@ -110,7 +111,7 @@ export function CatalogGrid({
                 href={categoryHref(c.slug)}
                 aria-current={active ? 'page' : undefined}
                 onClick={() => trackSelectCategory(c.slug, c.label)}
-                className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-md px-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-control px-4 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
                   active
                     ? 'bg-primary text-primary-foreground ring-1 ring-foreground active:bg-primary-strong'
                     : 'bg-card text-muted-foreground hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10'
@@ -154,11 +155,7 @@ export function CatalogGrid({
               </SectionHeading>
             ) : null}
 
-            <div
-              className={`grid grid-cols-2 gap-x-5 gap-y-8 lg:grid-cols-4 lg:gap-x-6 ${
-                activeCat === 'all' ? 'mt-5' : ''
-              }`}
-            >
+            <CellGrid className={`grid-cols-2 lg:grid-cols-4 ${activeCat === 'all' ? 'mt-5' : ''}`}>
               {g.items.map((p) => (
                 <ProductCard
                   key={p.slug}
@@ -172,7 +169,7 @@ export function CatalogGrid({
                   headingLevel={activeCat === 'all' ? 3 : 2}
                 />
               ))}
-            </div>
+            </CellGrid>
           </section>
         ))
       )}

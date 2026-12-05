@@ -47,7 +47,7 @@ export default function PlaygroundLayout({ children }: { children: React.ReactNo
                 <Link
                   key={href}
                   href={href}
-                  className="inline-flex min-h-11 shrink-0 items-center rounded-md px-3 text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
+                  className="inline-flex min-h-11 shrink-0 items-center rounded-control px-3 text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
                 >
                   {label}
                 </Link>
@@ -56,7 +56,7 @@ export default function PlaygroundLayout({ children }: { children: React.ReactNo
           ) : null}
           <Link
             href="/"
-            className="ml-auto inline-flex min-h-11 items-center rounded-md px-3 text-sm text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
+            className="ml-auto inline-flex min-h-11 items-center rounded-control px-3 text-sm text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
           >
             ← Сайт
           </Link>

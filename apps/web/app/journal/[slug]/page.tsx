@@ -87,7 +87,7 @@ export default async function ArticlePage({ params }: Params) {
             </time>
           </header>
 
-          <div className="relative mt-8 aspect-video w-full overflow-hidden rounded-xl border border-border">
+          <div className="relative mt-8 aspect-video w-full overflow-hidden rounded-surface border border-border">
             <Image
               src={article.cover}
               alt={coverAlt(article.cover)}

@@ -76,7 +76,7 @@ const labelCls = 'font-medium text-sm tracking-wide uppercase text-muted-foregro
   «Перевірте виділені поля» has something highlighted to point at.
 */
 const triggerCls =
-    'text-base text-left bg-card rounded-md min-h-12 w-full px-3.5 py-2.5 ' +
+    'text-base text-left bg-card rounded-control min-h-12 w-full px-3.5 py-2.5 ' +
     'border border-border transition ' +
     'focus:outline-none focus:border-border-strong focus:ring-2 focus:ring-ring ' +
     'data-[invalid]:border-error data-[invalid]:bg-error-subtle ' +
@@ -133,7 +133,7 @@ function PickerDialog({
                             onChange={(e) => onQueryChange(e.target.value)}
                             placeholder={placeholder}
                             autoComplete="off"
-                            className="w-full bg-background border border-border rounded-md pl-10 pr-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-border-strong focus:ring-2 focus:ring-ring"
+                            className="w-full bg-background border border-border rounded-control pl-10 pr-3.5 py-2.5 text-base text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-border-strong focus:ring-2 focus:ring-ring"
                         />
                     </div>
                 </div>

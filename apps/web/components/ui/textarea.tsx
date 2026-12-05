@@ -11,7 +11,7 @@ export const Textarea = React.forwardRef<
     ref={ref}
     rows={rows}
     className={cn(
-      'min-h-28 w-full resize-y rounded-md border border-input bg-background px-3.5 py-2.5',
+      'min-h-28 w-full resize-y rounded-control border border-input bg-background px-3.5 py-2.5',
       'text-base text-foreground transition-colors placeholder:text-muted-foreground sm:text-sm',
       'hover:border-border-strong',
       'aria-[invalid=true]:border-error aria-[invalid=true]:bg-error-subtle',

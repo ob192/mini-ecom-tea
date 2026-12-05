@@ -88,7 +88,7 @@ export function Footer() {
               channel="instagram"
               location="footer"
               href={INSTAGRAM_URL}
-              className="grid size-11 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
+              className="grid size-11 place-items-center rounded-control text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
             >
               <InstagramMark className="size-5" />
               <span className="sr-only">Instagram</span>
@@ -97,7 +97,7 @@ export function Footer() {
               channel="tiktok"
               location="footer"
               href={TIKTOK_URL}
-              className="grid size-11 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
+              className="grid size-11 place-items-center rounded-control text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
             >
               <TikTokMark className="size-5" />
               <span className="sr-only">TikTok</span>
@@ -106,7 +106,7 @@ export function Footer() {
               channel="telegram"
               location="footer"
               href={TELEGRAM_URL}
-              className="grid size-11 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
+              className="grid size-11 place-items-center rounded-control text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
             >
               <TelegramMark className="size-5" />
               <span className="sr-only">Telegram</span>
@@ -115,7 +115,7 @@ export function Footer() {
               channel="phone"
               location="footer"
               href="tel:+380986575800"
-              className="grid size-11 place-items-center rounded-md text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
+              className="grid size-11 place-items-center rounded-control text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
             >
               <Phone className="size-5" aria-hidden />
               <span className="sr-only">Телефон</span>

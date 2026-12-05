@@ -35,7 +35,7 @@ export function Alert({
   return (
     <div
       role={variant === 'error' ? 'alert' : 'status'}
-      className={cn('flex items-start gap-3 rounded-md p-4', surface, className)}
+      className={cn('flex items-start gap-3 rounded-control p-4', surface, className)}
       {...props}
     >
       <Icon className="mt-0.5 size-5 shrink-0" />

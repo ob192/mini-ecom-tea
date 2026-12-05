@@ -16,11 +16,11 @@ const Toaster = (props: ToasterProps) => (
     position="top-center"
     toastOptions={{
       classNames: {
-        toast: 'group rounded-xl bg-popover text-popover-foreground shadow-xl border border-border',
+        toast: 'group rounded-surface bg-popover text-popover-foreground shadow-xl border border-border',
         title: 'font-medium',
         description: 'text-muted-foreground',
-        actionButton: 'bg-primary text-primary-foreground rounded-md',
-        cancelButton: 'bg-secondary text-secondary-foreground rounded-md',
+        actionButton: 'bg-primary text-primary-foreground rounded-control',
+        cancelButton: 'bg-secondary text-secondary-foreground rounded-control',
         error: 'bg-error-subtle text-error-subtle-foreground border-error/20',
         success: 'bg-success-subtle text-success-subtle-foreground border-success/20',
       },

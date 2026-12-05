@@ -71,7 +71,7 @@ export function Header({
             aria-label="Категорії"
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((o) => !o)}
-            className="-ml-2 grid size-11 place-items-center rounded-md text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+            className="-ml-2 grid size-11 place-items-center rounded-control text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
           >
             <Menu className="size-5" />
           </button>
@@ -79,7 +79,7 @@ export function Header({
           <Link
             href="/"
             aria-label={`${BRAND_NAME} — на головну`}
-            className="-mx-2 flex min-h-11 items-center rounded-md px-2 transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:mr-auto"
+            className="-mx-2 flex min-h-11 items-center rounded-control px-2 transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:mr-auto"
           >
             <Logo />
           </Link>
@@ -98,14 +98,14 @@ export function Header({
 
           <Link
             href="/cart"
-            className="relative -mr-2 grid size-11 place-items-center rounded-md text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:ml-auto"
+            className="relative -mr-2 grid size-11 place-items-center rounded-control text-foreground transition-colors hover:bg-foreground/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:ml-auto"
           >
             {/* Visible-to-crawlers text rather than an aria-label: the same
                 name for assistive tech, and the link has anchor text. */}
             <ShoppingBag className="size-5" aria-hidden />
             <span className="sr-only">{`Кошик${ready && count > 0 ? `, ${count} товарів` : ''}`}</span>
             {ready && count > 0 ? (
-              <span className="absolute right-0 top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold text-primary-foreground">
+              <span className="absolute right-0 top-1 flex h-5 min-w-5 items-center justify-center rounded-control bg-primary px-1 text-xs font-bold text-primary-foreground">
                 {count}
               </span>
             ) : null}
@@ -130,7 +130,7 @@ export function Header({
                 key={c.slug}
                 href={categoryHref(c.slug)}
                 onClick={() => setMenuOpen(false)}
-                className="flex min-h-11 items-center rounded-md text-sm text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10"
+                className="flex min-h-11 items-center rounded-control text-sm text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground active:bg-foreground/10"
               >
                 {c.label}
               </Link>

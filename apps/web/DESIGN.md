@@ -165,7 +165,7 @@ Observed practice — the rhythm new screens follow.
   phones, 24 on tablets, 32 from `lg`. The header, every band and the footer
   share it. A full-bleed band puts the same container inside itself.
 - Sections alternate `background` / `subtle`, with `py-16 md:py-20` between them.
-- Card padding `p-5 sm:p-6`, inner gaps `gap-1.5`–`gap-3`.
+- Cell padding `p-4`–`p-5 sm:p-8` (a product card `p-3`), inner gaps `gap-1.5`–`gap-3`.
 - Two columns only from `lg`; below that one column, with the media following the
   actions closely rather than a long run of text, a gap, then a picture.
 - Sizes come from the content and the column, never from the viewport: no `vh`
@@ -272,16 +272,60 @@ over a photograph in a dark block it is `bg-background/70`.
 
 ## Shapes
 
-Tailwind's radius scale, unchanged: `rounded-xs` 2px … `rounded-4xl` 32px.
+Square. «Лінійка», chosen by the owner on 2026-12-05 from three directions on
+`/playground/strict-grid` (a 2px "tiles" version and a dark editorial grid were
+the other two).
 
-- Controls — buttons, fields, chips, the stepper: `rounded-md` (6px).
-- Cards, images, dialogs, the sticky bar: `rounded-xl` (12px).
-- Badges and anything pill-shaped in running text: `rounded-full`.
-- Circular icon buttons (the rail's arrows): `rounded-full`.
-- An inner radius is smaller than its container's.
+Two roles, both 0 today, kept apart so controls and surfaces can move
+independently later without touching a component:
 
-The old design was deliberately near-square (`rounded-lg` meant 6px). That is
-gone; a 6px card is now off-system, not on it.
+| Utility | Variable | Use |
+|---|---|---|
+| `rounded-control` | `--control-radius` | buttons, fields, chips, the stepper, badges, icon buttons |
+| `rounded-surface` | `--surface-radius` | cards, images, dialogs, the sticky bar |
+
+- `@theme` sets `--radius-*: initial`, so Tailwind's own scale is gone: a
+  radius step from the default scale (`md`, `xl`…) written out of habit compiles
+  to **nothing** and
+  the design-system audit reports it. That is deliberate — it is how a stray
+  rounded corner gets caught.
+- `rounded-full` is a static utility and still exists. It is used for exactly
+  one thing: a radio's disc (and its indicator), which is round by convention
+  and tells a radio from a checkbox. Badges, the cart count, icon buttons and
+  the gallery's overlay controls are square.
+- Inline `borderRadius` in components (`ProductImage`, `ProductGallery`) is 0.
+
+## The grid («Лінійка»)
+
+The site is laid out as cells of one hairline grid, like a printed price list.
+`components/ui/cell-grid.tsx` is the primitive:
+
+- `CellGrid` draws the top and left hairline; every cell (`Cell`, or
+  `cellClass` on any element) draws its own right and bottom. Lines are exactly
+  1px wherever cells meet, and a short last row simply ends. (`gap-px` over
+  `bg-border` was tried in the exploration: it fills the missing cells of a
+  short row with line colour.)
+- A cell sits on the page colour. It is **not** a card surface: the lines are
+  the separation, so a cell never also takes `bg-card` (colour **or** border,
+  never both).
+- A cell that is a link (`cellActionClass`) is the whole target, darkens on
+  hover and press like a ghost control, and draws its focus ring inset so the
+  ring is not cut off by the neighbouring cell.
+- Where it is used: the home hero (film + offer), «З чого почнете?», the
+  category cells, every product grid (home, catalogue, category pages, «Вам
+  також сподобається»), «Набори під різні цілі», and the product page's
+  photograph + buying column.
+- A product card is a cell: the photograph runs to the cell's edges at 1:1,
+  the text starts under a hairline, the button sits in the cell's padding.
+
+### Sets by purpose
+
+`lib/sets.ts` groups sets by occasion. A purpose is either a real set product
+(its own price) or a group of separate products shown with the plain sum,
+labelled «Разом окремо» — never a bundle price or a discount, because no such
+product exists. Purposes name an occasion or a format, never an effect on the
+body. `tests/sets.test.ts` fails on a missing slug or a group total that is not
+the plain sum.
 
 ## Icons
 
@@ -319,6 +363,8 @@ Primitives live in [`components/ui`](components/ui) (kebab-case files, shadcn
   control at catalogue-card scale. The card used to draw look-alike chips that
   answered nothing when pressed.
 - `QtyStepper` — 44px hit areas, the value announced through `aria-live`.
+- `CellGrid`, `Cell`, `cellClass`, `cellActionClass` — the hairline grid every
+  section is built on; see «The grid» above.
 - `Accordion` — `<details>`/`<summary>`, not Radix: it works with no client
   JavaScript and keeps its content in the DOM while collapsed, so a crawler
   reads the brewing copy on a product page.

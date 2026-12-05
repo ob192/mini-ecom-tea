@@ -24,7 +24,7 @@ export function ArticleCard({
   return (
     <article>
       <Link href={`/journal/${article.slug}`} className="group flex flex-col gap-3.5">
-        <div className="relative aspect-[16/11] w-full overflow-hidden rounded-xl border border-border">
+        <div className="relative aspect-[16/11] w-full overflow-hidden rounded-surface border border-border">
           <Image
             src={article.cover}
             alt=""

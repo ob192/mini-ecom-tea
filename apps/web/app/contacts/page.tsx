@@ -82,9 +82,9 @@ export default function ContactsPage() {
               channel={channel}
               location="contacts_page"
               href={href}
-              className="rounded-xl bg-card p-4 flex items-center gap-3.5 hover:bg-foreground/5 transition-colors"
+              className="rounded-surface bg-card p-4 flex items-center gap-3.5 hover:bg-foreground/5 transition-colors"
             >
-              <span className="size-10 shrink-0 rounded-full bg-background text-muted-foreground flex items-center justify-center">
+              <span className="size-10 shrink-0 rounded-control bg-background text-muted-foreground flex items-center justify-center">
                 <Icon className="size-5" />
               </span>
               <div>
