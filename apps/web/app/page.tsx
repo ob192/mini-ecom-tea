@@ -4,7 +4,6 @@ import { Footer } from '@/components/Footer';
 import { Hero } from '@/components/Hero';
 import { ProductRail } from '@/components/ProductRail';
 import { DiscoverBanner } from '@/components/DiscoverBanner';
-import { StartFork } from '@/components/StartFork';
 import { CategoryCells } from '@/components/CategoryCells';
 import { SetsByPurpose } from '@/components/SetsByPurpose';
 import { ArticleCard } from '@/components/ArticleCard';
@@ -24,17 +23,17 @@ export const metadata: Metadata = {
 /*
   Home, section for section («Лінійка», 2026-12-05):
 
-    Header · Hero · З чого почнете? · Категорії · Оберіть свій чай ·
+    Header · Hero («Який чай вам підійде?») · Категорії · Оберіть свій чай ·
     Набори під різні цілі · Discover · Журнал · Join Family · Footer
 
-  The order follows a structure that works for other tea shops: the offer, a
-  one-question fork (new to leaf tea, or already knows), the categories with
+  The order follows a structure that works for other tea shops: one question
+  answered with the sets (the hero), the categories with
   their counts, a block of teas, then the sets grouped by purpose. Everything
   sits on one hairline grid (components/ui/cell-grid.tsx).
 
   The starter-set band that used to follow the rail is gone: the hero offers the
-  set, the fork sends newcomers to it, and the sets section lists it again with
-  what is inside. A fourth mention was one too many on a phone.
+  set among its four answers, and the sets section lists it again with
+  what is inside. A third mention was one too many on a phone.
 
   Note what is NOT here: the filterable catalogue. The home page shows one
   curated row and hands off with «Усі товари →», so the full grid lives at
@@ -82,8 +81,6 @@ export default function HomePage() {
 
       <main id="main" className="flex-1 [&>*]:w-full">
         <Hero />
-
-        <StartFork />
 
         <CategoryCells />
 

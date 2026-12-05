@@ -189,6 +189,15 @@ export function trackContactClick(
   pushDataLayer({ event: 'contact_click', contact_channel: channel, contact_location: location });
 }
 
+/** The home hero quiz: each answer as it is given, then the set it led to. */
+export function trackQuizAnswer(question: string, answer: string): void {
+  pushDataLayer({ event: 'quiz_answer', quiz_question: question, quiz_answer: answer });
+}
+
+export function trackQuizResult(slug: string, answers: string): void {
+  pushDataLayer({ event: 'quiz_result', quiz_result: slug, quiz_answers: answers });
+}
+
 /** Checkout submit that came back with a validation/API error. */
 export function trackCheckoutError(reason: string): void {
   pushDataLayer({ event: 'checkout_error', error_reason: reason.slice(0, 100) });

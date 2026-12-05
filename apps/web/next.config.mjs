@@ -139,6 +139,20 @@ const nextConfig = {
         destination: '/catalog',
         permanent: true,
       },
+      /*
+        The three tasting sets of 2026-12-05 (oolongs light to dark, red and
+        white, shu or sheng) were replaced the same week by sets named by
+        function. Each old URL goes to the set that took its place.
+      */
+      ...[
+        ['oolongs-light-to-dark', 'focus'],
+        ['red-and-white', 'day-and-night'],
+        ['shu-or-sheng', 'energy'],
+      ].map(([from, to]) => ({
+        source: `/product/set/${from}`,
+        destination: `/product/set/${to}`,
+        permanent: true,
+      })),
     ];
   },
 };

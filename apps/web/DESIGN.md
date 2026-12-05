@@ -311,7 +311,7 @@ The site is laid out as cells of one hairline grid, like a printed price list.
 - A cell that is a link (`cellActionClass`) is the whole target, darkens on
   hover and press like a ghost control, and draws its focus ring inset so the
   ring is not cut off by the neighbouring cell.
-- Where it is used: the home hero (film + offer), «З чого почнете?», the
+- Where it is used: the home hero (film + «Який чай вам підійде?»), the
   category cells, every product grid (home, catalogue, category pages, «Вам
   також сподобається»), «Набори під різні цілі», and the product page's
   photograph + buying column.

@@ -92,7 +92,7 @@ export const GOOGLE_CATEGORY: Record<CategorySlug, number> = {
 
 /**
  * Per-product overrides, for the items their category slug misclassifies:
- * the "Старт МІНІ" set is tea, not teaware, and a chahai is a serving pitcher
+ * the «Перше знайомство» starter set is tea, not teaware, and a chahai is a serving pitcher
  * rather than a strainer.
  */
 export const GOOGLE_CATEGORY_BY_SLUG: Record<string, number> = {
