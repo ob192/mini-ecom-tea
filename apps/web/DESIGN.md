@@ -328,9 +328,10 @@ twice. A purpose may instead be a group of separate products shown with the
 plain sum, labelled «Разом окремо» — never a bundle price or a discount for
 something that is not a product. None is a group today.
 
-Five of the sets were composed on 2026-12-05 from products already in the
-catalogue and priced at the plain sum of their contents (the owner chose no
-discount); `tests/sets.test.ts` pins each price to that sum.
+Six of the sets were composed on 2026-12-05 from products already in the
+catalogue. Since 2026-12-10 a set always costs less than its contents bought
+separately (owner's rule): 10% off the sum, rounded down to a multiple of 5;
+`tests/sets.test.ts` pins each price to that rule.
 
 Their first photo is a **poster of what is inside**, the way tea shops that
 sell sets well lead with one: the set's name, then every item as a circle cut

@@ -33,12 +33,14 @@ describe('sets by purpose', () => {
   });
 
   /*
-    The five sets added on 2026-12-05 are priced at the plain sum of what is
-    inside, at the catalogue's own prices — the owner chose no discount. If a
-    component's price changes, this fails, and the set's price is a decision
-    to make again rather than something that drifts.
+    The sets composed on 2026-12-05 were first priced at the plain sum of what
+    is inside. On 2026-12-10 the owner ruled that a set always costs less than
+    its contents bought separately: 10% off the sum at the catalogue's own
+    prices, rounded down to a multiple of 5. If a component's price changes,
+    this fails, and the set's price is a decision to make again rather than
+    something that drifts.
   */
-  it('the composed sets cost exactly the sum of their contents', () => {
+  it('the composed sets cost the sum of their contents less 10%, rounded down to 5', () => {
     const price = (slug: string, weight?: number) => {
       const p = getProduct(slug)!;
       if (weight == null) return p.price!;
@@ -61,7 +63,9 @@ describe('sets by purpose', () => {
     };
     for (const [slug, items] of Object.entries(contents)) {
       const sum = items.reduce((s, [c, w]) => s + price(c, w), 0);
-      expect(getProduct(slug)?.price, slug).toBe(sum);
+      const setPrice = getProduct(slug)?.price;
+      expect(setPrice, slug).toBe(Math.floor((sum * 0.9) / 5) * 5);
+      expect(setPrice!, slug).toBeLessThan(sum);
     }
   });
 
