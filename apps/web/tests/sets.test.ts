@@ -39,6 +39,10 @@ describe('sets by purpose', () => {
     prices, rounded down to a multiple of 5. If a component's price changes,
     this fails, and the set's price is a decision to make again rather than
     something that drifts.
+
+    `set/focus` is the exception: the owner set it to 770 on 2026-12-11, well
+    under the rule, as the set to advertise (plenty of stock). It is pinned
+    to that number, and still has to be cheaper than its contents.
   */
   it('the composed sets cost the sum of their contents less 10%, rounded down to 5', () => {
     const price = (slug: string, weight?: number) => {
@@ -64,7 +68,8 @@ describe('sets by purpose', () => {
     for (const [slug, items] of Object.entries(contents)) {
       const sum = items.reduce((s, [c, w]) => s + price(c, w), 0);
       const setPrice = getProduct(slug)?.price;
-      expect(setPrice, slug).toBe(Math.floor((sum * 0.9) / 5) * 5);
+      const expected = slug === 'set/focus' ? 770 : Math.floor((sum * 0.9) / 5) * 5;
+      expect(setPrice, slug).toBe(expected);
       expect(setPrice!, slug).toBeLessThan(sum);
     }
   });

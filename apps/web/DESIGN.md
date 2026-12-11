@@ -331,7 +331,8 @@ something that is not a product. None is a group today.
 Six of the sets were composed on 2026-12-05 from products already in the
 catalogue. Since 2026-12-10 a set always costs less than its contents bought
 separately (owner's rule): 10% off the sum, rounded down to a multiple of 5;
-`tests/sets.test.ts` pins each price to that rule.
+`tests/sets.test.ts` pins each price to that rule. The exception is «Фокус», set
+to 770 by the owner on 2026-12-11 as the set to advertise.
 
 Their first photo is a **poster of what is inside**, the way tea shops that
 sell sets well lead with one: the set's name, then every item as a circle cut
