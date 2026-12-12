@@ -40,9 +40,10 @@ describe('sets by purpose', () => {
     this fails, and the set's price is a decision to make again rather than
     something that drifts.
 
-    The four tea sets are the exception: the owner set their prices by hand,
+    The five tea sets are the exception: the owner set their prices by hand,
     well under the rule — «Фокус» 770 on 2026-12-11 as the set to advertise,
-    «Бадьорість» 470, «Спокій» 575 and «День і ніч» 450 on 2026-12-12. They
+    «Бадьорість» 470, «Спокій» 575, «День і ніч» 450 and «Чаювання з
+    друзями» 420 on 2026-12-12. They
     are pinned to those numbers, and still have to be cheaper than their
     contents.
   */
@@ -72,6 +73,7 @@ describe('sets by purpose', () => {
       const setPrice = getProduct(slug)?.price;
       const ownerPrices: Record<string, number> = {
         'set/focus': 770, 'set/energy': 470, 'set/calm': 575, 'set/day-and-night': 450,
+        'set/flower-cakes': 420,
       };
       const expected = ownerPrices[slug] ?? Math.floor((sum * 0.9) / 5) * 5;
       expect(setPrice, slug).toBe(expected);
