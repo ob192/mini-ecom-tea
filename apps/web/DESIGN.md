@@ -331,8 +331,9 @@ something that is not a product. None is a group today.
 Six of the sets were composed on 2026-12-05 from products already in the
 catalogue. Since 2026-12-10 a set always costs less than its contents bought
 separately (owner's rule): 10% off the sum, rounded down to a multiple of 5;
-`tests/sets.test.ts` pins each price to that rule. The exception is «Фокус», set
-to 770 by the owner on 2026-12-11 as the set to advertise.
+`tests/sets.test.ts` pins each price to that rule. The exception is the four tea
+sets, priced by hand by the owner: «Фокус» 770 (2026-12-11, the set to
+advertise), «Бадьорість» 470, «Спокій» 575 and «День і ніч» 450 (2026-12-12).
 
 Their first photo is a **poster of what is inside**, the way tea shops that
 sell sets well lead with one: the set's name, then every item as a circle cut
